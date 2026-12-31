@@ -1,0 +1,7 @@
+[DOCUMENT]
+TITLE: DietRep Requirements
+
+[TEXT]
+STATEMENT: >>>
+This document lists the requirements of DietRep and the test items that verify them. Each test item links to the requirement that it verifies, and each test file links to its test items with a relation marker.
+<<<
