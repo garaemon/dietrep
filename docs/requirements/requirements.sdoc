@@ -1,0 +1,138 @@
+[DOCUMENT]
+TITLE: DietRep Requirements
+
+[[SECTION]]
+TITLE: Weight Training
+
+[REQUIREMENT]
+UID: REQ-SET-001
+TITLE: Prefill the previous session
+STATEMENT: >>>
+When the user starts an exercise, the app shall prefill the weight and repetitions of each set from the previous session of that exercise.
+<<<
+
+[REQUIREMENT]
+UID: REQ-REST-001
+TITLE: Start the rest timer after a set
+STATEMENT: >>>
+When the user marks a set as done, the app shall start a rest timer for the rest duration of that exercise.
+<<<
+
+[REQUIREMENT]
+UID: REQ-REST-002
+TITLE: Adjust the running rest timer
+STATEMENT: >>>
+While the rest timer runs, the app shall let the user add or remove 15 seconds.
+<<<
+
+[REQUIREMENT]
+UID: REQ-REST-003
+TITLE: Notify when the rest ends
+STATEMENT: >>>
+When the rest timer ends, the app shall notify the user with a notification and a vibration, also while the app is in the background.
+<<<
+
+[[/SECTION]]
+
+[[SECTION]]
+TITLE: Cardio
+
+[REQUIREMENT]
+UID: REQ-CARDIO-001
+TITLE: Estimate treadmill energy
+STATEMENT: >>>
+The app shall estimate the energy of a treadmill segment from its speed, incline, duration, and the body weight of the user.
+<<<
+
+[[/SECTION]]
+
+[[SECTION]]
+TITLE: Meals
+
+[REQUIREMENT]
+UID: REQ-KCAL-001
+TITLE: Show the calories left today
+STATEMENT: >>>
+The app shall show the calories left today as the daily target plus the exercise energy minus the eaten energy.
+<<<
+
+[REQUIREMENT]
+UID: REQ-MEAL-001
+TITLE: Estimate meal calories from a photo
+STATEMENT: >>>
+When the user takes a photo of a meal, the app shall ask the AI to estimate the dish names, energy, protein, fat, and carbohydrate, and let the user correct them before saving.
+<<<
+
+[[/SECTION]]
+
+[[SECTION]]
+TITLE: Apple Health
+
+[REQUIREMENT]
+UID: REQ-HEALTH-001
+TITLE: Save workouts and meals to Apple Health
+STATEMENT: >>>
+The app shall save finished workouts with their energy, and meals with their energy and nutrients, to Apple Health.
+<<<
+
+[[/SECTION]]
+
+[[SECTION]]
+TITLE: Verification
+
+[TEXT]
+STATEMENT: >>>
+Each test item links to the requirement that it verifies. Test files link to their test items with a relation marker.
+<<<
+
+[REQUIREMENT]
+UID: TEST-SET-001
+TITLE: Prefilled sets come from the previous session
+STATEMENT: >>>
+Unit tests check that the previous sets are prefilled, and that a default set is used without history.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: REQ-SET-001
+
+[REQUIREMENT]
+UID: TEST-REST-001
+TITLE: Rest timer runs for the given duration
+STATEMENT: >>>
+Unit tests check the remaining time and the finished state of the rest timer.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: REQ-REST-001
+
+[REQUIREMENT]
+UID: TEST-REST-002
+TITLE: Rest timer adjusts by seconds
+STATEMENT: >>>
+Unit tests check that adjusting moves the end time of a running timer, and does nothing to an idle timer.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: REQ-REST-002
+
+[REQUIREMENT]
+UID: TEST-CARDIO-001
+TITLE: Treadmill energy follows the ACSM equations
+STATEMENT: >>>
+Unit tests check the estimate for walking on an incline and running on a flat treadmill.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: REQ-CARDIO-001
+
+[REQUIREMENT]
+UID: TEST-KCAL-001
+TITLE: Calories left include exercise
+STATEMENT: >>>
+Unit tests check the calories left and the over-target state.
+<<<
+RELATIONS:
+- TYPE: Parent
+  VALUE: REQ-KCAL-001
+
+[[/SECTION]]
