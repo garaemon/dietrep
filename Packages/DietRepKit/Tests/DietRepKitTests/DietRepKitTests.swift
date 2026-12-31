@@ -3,7 +3,7 @@ import Testing
 @testable import DietRepKit
 
 struct DietRepKitTests {
-    @Test func versionMatchesMarketingVersion() {
-        #expect(DietRepKit.version == "0.1.0")
+    @Test func versionLabelIncludesAppName() {
+        #expect(DietRepKit.makeVersionLabel() == "DietRep 0.1.0")
     }
 }

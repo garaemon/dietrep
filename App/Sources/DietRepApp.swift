@@ -5,7 +5,7 @@ import SwiftUI
 struct DietRepApp: App {
     var body: some Scene {
         WindowGroup {
-            Text("DietRep \(DietRepKit.version)")
+            Text(DietRepKit.makeVersionLabel())
         }
     }
 }
