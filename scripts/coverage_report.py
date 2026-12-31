@@ -85,6 +85,8 @@ def parse_file_entry(raw_file: object, root_prefix: str) -> FileCoverage | None:
 
 def format_markdown(report: CoverageReport, threshold_percent: float) -> str:
     """Returns the PR comment body, which starts with a marker so CI can find and update it."""
+    if report.total_lines == 0:
+        return f"{COMMENT_MARKER}\n## Test coverage\n\nNo executable lines were measured.\n"
     meets_threshold = report.percent >= threshold_percent
     status = "meets" if meets_threshold else "is below"
     lines = [

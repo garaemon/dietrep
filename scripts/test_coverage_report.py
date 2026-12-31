@@ -68,6 +68,13 @@ class FormatMarkdownTest(unittest.TestCase):
 
         self.assertIn("50.0% (below target)", markdown)
 
+    def test_should_say_no_lines_when_report_is_empty(self) -> None:
+        report = parse_llvm_cov_export(make_export([]), "/repo", "Packages/DietRepKit/Sources/")
+
+        markdown = format_markdown(report, 80.0)
+
+        self.assertIn("No executable lines were measured.", markdown)
+
 
 if __name__ == "__main__":
     unittest.main()
