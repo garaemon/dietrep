@@ -1,0 +1,98 @@
+name: CI
+
+# macOS minutes count ten times against the free quota of a private
+# repository, so CI runs only for pull requests and pushes to main.
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  apple:
+    name: Format, test, and build
+    runs-on: macos-latest
+    permissions:
+      contents: read
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Show toolchain versions
+        run: |
+          xcodebuild -version
+          swift --version
+
+      - name: Check formatting
+        run: xcrun swift-format lint --strict --recursive App Packages
+
+      - name: Test DietRepKit with coverage
+        working-directory: Packages/DietRepKit
+        run: swift test --enable-code-coverage
+
+      - name: Make coverage report
+        run: |
+          codecov_json="$(cd Packages/DietRepKit && swift test --show-codecov-path)"
+          python3 scripts/coverage_report.py "$codecov_json" \
+            --source-root "$GITHUB_WORKSPACE" \
+            --threshold 80 > coverage-report.md
+          cat coverage-report.md >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Comment coverage on the pull request
+        if: github.event_name == 'pull_request'
+        uses: actions/github-script@v8
+        with:
+          script: |
+            const fs = require('fs');
+            const body = fs.readFileSync('coverage-report.md', 'utf8');
+            const marker = '<!-- dietrep-coverage-report -->';
+            const { owner, repo } = context.repo;
+            const issue_number = context.issue.number;
+            const comments = await github.paginate(github.rest.issues.listComments, { owner, repo, issue_number });
+            const existing = comments.find((comment) => comment.body && comment.body.startsWith(marker));
+            if (existing) {
+              await github.rest.issues.updateComment({ owner, repo, comment_id: existing.id, body });
+            } else {
+              await github.rest.issues.createComment({ owner, repo, issue_number, body });
+            }
+
+      - name: Install XcodeGen
+        run: brew install xcodegen
+
+      - name: Build the app
+        run: |
+          xcodegen generate
+          xcodebuild build \
+            -project DietRep.xcodeproj \
+            -scheme DietRep \
+            -destination 'generic/platform=iOS Simulator' \
+            CODE_SIGNING_ALLOWED=NO
+
+  requirements:
+    name: Requirements and scripts
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.13"
+
+      - name: Test scripts
+        working-directory: scripts
+        run: python -m unittest discover -p 'test_*.py'
+
+      - name: Check requirements traceability
+        run: |
+          pip install strictdoc==0.33.1
+          strictdoc export . --output-dir output/strictdoc
+
+      - uses: actions/upload-artifact@v5
+        with:
+          name: strictdoc-html
+          path: output/strictdoc/html
