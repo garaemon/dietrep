@@ -138,7 +138,7 @@ jobs:
               `- [Requirements](${base}/index.html)`,
               `- [Traceability matrix](${base}/traceability_matrix.html)`,
               '',
-              `Built from ${context.sha.slice(0, 7)}.`,
+              `Built from ${context.payload.pull_request.head.sha.slice(0, 7)}.`,
             ].join('\n');
             const { data: comments } = await github.rest.issues.listComments({
               ...context.repo,
