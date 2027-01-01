@@ -12,9 +12,10 @@ Read `.claude/rules/swift.md` before you create or edit Swift code, and `.claude
 
 DietRep is a personal iPhone app for weight training, cardio, rest timers, AI meal estimates, and Apple Health. Read `README.md` for the layout.
 
-- The app is native SwiftUI for iOS 26 or later. It uses no third-party libraries.
+- The app is native SwiftUI for iOS 27 or later.
+- The app uses no third-party libraries, except Anthropic's [Claude for Foundation Models](https://github.com/anthropics/ClaudeForFoundationModels) package.
 - Records live on the device and in iCloud. The app has no backend server.
-- The app calls the Claude API directly. The user enters an API key, which the app keeps in the Keychain.
+- The app calls Claude through App Attest, so the shipped app holds no API key. Only development builds, such as Simulator runs, use a developer API key.
 
 ## Public Repository
 
