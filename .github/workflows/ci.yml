@@ -96,3 +96,58 @@ jobs:
         with:
           name: strictdoc-html
           path: output/strictdoc/html
+
+  requirements-preview:
+    name: Publish requirements preview
+    needs: requirements
+    # A pull request from a fork gets a read-only token and cannot push.
+    if: github.event_name == 'push' || github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    concurrency:
+      group: gh-pages
+      cancel-in-progress: false
+    permissions:
+      contents: write
+      pull-requests: write
+    env:
+      PREVIEW_DIR: ${{ github.event_name == 'pull_request' && format('pr-{0}', github.event.pull_request.number) || 'main' }}
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/download-artifact@v5
+        with:
+          name: strictdoc-html
+          path: html
+
+      - name: Push the HTML to gh-pages
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: scripts/publish_requirements_preview.sh html "$PREVIEW_DIR"
+
+      - name: Comment the preview link
+        if: github.event_name == 'pull_request'
+        uses: actions/github-script@v8
+        with:
+          script: |
+            const marker = '<!-- dietrep-requirements-preview -->';
+            const base = `https://${context.repo.owner}.github.io/${context.repo.repo}/${process.env.PREVIEW_DIR}`;
+            const body = [
+              marker,
+              '## Requirements preview',
+              '',
+              `- [Requirements](${base}/index.html)`,
+              `- [Traceability matrix](${base}/traceability_matrix.html)`,
+              '',
+              `Built from ${context.payload.pull_request.head.sha.slice(0, 7)}.`,
+            ].join('\n');
+            const { data: comments } = await github.rest.issues.listComments({
+              ...context.repo,
+              issue_number: context.issue.number,
+              per_page: 100,
+            });
+            const existing = comments.find((comment) => comment.body.includes(marker));
+            if (existing) {
+              await github.rest.issues.updateComment({ ...context.repo, comment_id: existing.id, body });
+            } else {
+              await github.rest.issues.createComment({ ...context.repo, issue_number: context.issue.number, body });
+            }
