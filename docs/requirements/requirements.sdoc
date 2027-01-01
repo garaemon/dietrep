@@ -3,5 +3,333 @@ TITLE: DietRep Requirements
 
 [TEXT]
 STATEMENT: >>>
-This document lists the requirements of DietRep and the test items that verify them. Each test item links to the requirement that it verifies, and each test file links to its test items with a relation marker.
+This document lists the requirements of DietRep version 1 and the test items that verify them. Each test item links to the requirement that it verifies, and each test file links to its test items with a relation marker.
+
+A requirement with the status Draft holds a provisional value that the owner has not confirmed yet.
 <<<
+
+[[SECTION]]
+TITLE: Weight Training
+
+[REQUIREMENT]
+UID: REQ-SET-001
+TITLE: Record a set
+STATEMENT: >>>
+The app shall let the user record the exercise, the weight, and the repetitions of each set.
+<<<
+
+[REQUIREMENT]
+UID: REQ-SET-002
+TITLE: Prefill the previous session
+STATEMENT: >>>
+When the user starts an exercise, the app shall prefill the weight and repetitions of each set from the previous session of that exercise. Without a previous session, the app shall use the default values of the exercise.
+<<<
+
+[REQUIREMENT]
+UID: REQ-SET-003
+TITLE: Adjust weight and repetitions
+STATEMENT: >>>
+The app shall let the user change the weight and the repetitions with plus and minus buttons. The weight unit shall default to pounds, and the user shall be able to switch it to kilograms. Each exercise shall have its own weight step, which defaults to 5 lb.
+<<<
+
+[REQUIREMENT]
+UID: REQ-SET-004
+TITLE: Complete a set with one tap
+STATEMENT: >>>
+The app shall let the user mark a set as done with a single tap.
+<<<
+
+[REQUIREMENT]
+UID: REQ-SET-005
+TITLE: Manage exercises
+STATEMENT: >>>
+The app shall let the user add and edit exercises. The app shall ship with a default list of exercises.
+<<<
+
+[REQUIREMENT]
+UID: REQ-SET-006
+TITLE: Save a menu
+STATEMENT: >>>
+The app shall let the user save an ordered list of exercises as a menu, and start a workout from a menu.
+<<<
+
+[[/SECTION]]
+
+[[SECTION]]
+TITLE: Rest Timer
+
+[REQUIREMENT]
+UID: REQ-REST-001
+STATUS: Draft
+TITLE: Start the rest timer after a set
+STATEMENT: >>>
+When the user marks a set as done, the app shall start a rest timer for the rest duration of that exercise. The rest duration shall default to 90 seconds.
+<<<
+COMMENT: >>>
+The default of 90 seconds is provisional.
+<<<
+
+[REQUIREMENT]
+UID: REQ-REST-002
+TITLE: Adjust the running rest timer
+STATEMENT: >>>
+While the rest timer runs, the app shall let the user add 15 seconds, remove 15 seconds, or skip the rest.
+<<<
+
+[REQUIREMENT]
+UID: REQ-REST-003
+TITLE: Notify when the rest ends
+STATEMENT: >>>
+When the rest timer ends, the app shall notify the user with a notification and a vibration, also while the app is in the background.
+<<<
+
+[REQUIREMENT]
+UID: REQ-REST-004
+TITLE: Show the rest on the Lock Screen
+STATEMENT: >>>
+While the rest timer runs, the app shall show the remaining time on the Lock Screen and in the Dynamic Island.
+<<<
+
+[REQUIREMENT]
+UID: REQ-REST-005
+TITLE: Show the workout duration
+STATEMENT: >>>
+During a workout, the app shall show the elapsed time of the workout and the estimated duration of the menu.
+<<<
+
+[[/SECTION]]
+
+[[SECTION]]
+TITLE: Cardio
+
+[REQUIREMENT]
+UID: REQ-CARDIO-001
+TITLE: Record cardio by type
+STATEMENT: >>>
+The app shall let the user record cardio by type: treadmill, walking, running, and cycling.
+<<<
+
+[REQUIREMENT]
+UID: REQ-CARDIO-002
+TITLE: Record segments
+STATEMENT: >>>
+The app shall let the user record each segment of a cardio session with its speed, incline, and duration. The app shall compute and show the distance from the speed and the duration.
+<<<
+
+[REQUIREMENT]
+UID: REQ-CARDIO-003
+TITLE: Estimate cardio energy
+STATEMENT: >>>
+The app shall estimate the active energy of a cardio session from the speed, the incline, the duration, and the body weight. The user shall be able to override the estimate with a value from Apple Health or the machine.
+<<<
+
+[[/SECTION]]
+
+[[SECTION]]
+TITLE: Meals
+
+[REQUIREMENT]
+UID: REQ-MEAL-001
+TITLE: Estimate a meal from a photo
+STATEMENT: >>>
+When the user takes a photo of a meal, the app shall estimate the name, the energy in kilocalories, and the protein, fat, and carbohydrate in grams of each dish with AI.
+<<<
+
+[REQUIREMENT]
+UID: REQ-MEAL-002
+TITLE: Edit the estimate
+STATEMENT: >>>
+Before the app saves a meal, the app shall let the user edit the estimated values.
+<<<
+
+[REQUIREMENT]
+UID: REQ-MEAL-003
+TITLE: Record a favorite meal
+STATEMENT: >>>
+The app shall let the user save a meal as a favorite, and record a favorite with a single tap.
+<<<
+
+[REQUIREMENT]
+UID: REQ-MEAL-004
+TITLE: Record a meal by text
+STATEMENT: >>>
+The app shall let the user record a meal by text without a photo.
+<<<
+
+[REQUIREMENT]
+UID: REQ-MEAL-005
+TITLE: Keep the meal photo
+STATEMENT: >>>
+The app shall store the photo of a meal at a reduced size with the meal record, and sync the photo through iCloud.
+<<<
+
+[[/SECTION]]
+
+[[SECTION]]
+TITLE: AI Coach
+
+[REQUIREMENT]
+UID: REQ-COACH-001
+STATUS: Draft
+TITLE: Propose a menu
+STATEMENT: >>>
+When the user asks for a menu, the app shall send the workout history, the body weight trend, and the available time to the AI, and show the proposed menu.
+<<<
+COMMENT: >>>
+Proposing a menu only on request, not every day, is provisional.
+<<<
+
+[REQUIREMENT]
+UID: REQ-COACH-002
+TITLE: Save a proposed menu
+STATEMENT: >>>
+The proposed menu shall include the weight and the repetitions of each exercise, and the app shall let the user save the proposal as a menu.
+<<<
+
+[REQUIREMENT]
+UID: REQ-COACH-003
+TITLE: Discuss a menu
+STATEMENT: >>>
+The app shall let the user discuss and revise a menu with the AI in a chat.
+<<<
+
+[[/SECTION]]
+
+[[SECTION]]
+TITLE: Today
+
+[REQUIREMENT]
+UID: REQ-TODAY-001
+TITLE: Show the remaining energy
+STATEMENT: >>>
+The app shall show the energy that the user can still eat today, which is the daily energy goal minus the energy eaten today. The energy burned by exercise shall not add to the remaining energy, because the daily goal already accounts for exercise.
+<<<
+
+[REQUIREMENT]
+UID: REQ-TODAY-002
+TITLE: Show today's totals
+STATEMENT: >>>
+The app shall show the energy eaten today, the energy burned by exercise today, and the protein eaten today against the protein goal.
+<<<
+
+[REQUIREMENT]
+UID: REQ-TODAY-003
+TITLE: Show the body weight
+STATEMENT: >>>
+The app shall show the latest body weight and its recent trend.
+<<<
+
+[REQUIREMENT]
+UID: REQ-TODAY-004
+TITLE: Start today's menu
+STATEMENT: >>>
+The app shall let the user start a workout from today's menu with a single tap.
+<<<
+
+[[/SECTION]]
+
+[[SECTION]]
+TITLE: History
+
+[REQUIREMENT]
+UID: REQ-HISTORY-001
+TITLE: Show the calendar
+STATEMENT: >>>
+The app shall show a monthly calendar that marks the days with weight training, the days with cardio, and the days within the energy goal.
+<<<
+
+[REQUIREMENT]
+UID: REQ-HISTORY-002
+TITLE: Show a day
+STATEMENT: >>>
+When the user selects a day in the calendar, the app shall show the body weight, the meals, and the workouts of that day.
+<<<
+
+[REQUIREMENT]
+UID: REQ-HISTORY-003
+TITLE: Show the weight progression
+STATEMENT: >>>
+The app shall show a chart of the maximum weight of each exercise over time.
+<<<
+
+[REQUIREMENT]
+UID: REQ-HISTORY-004
+TITLE: Show the energy trend
+STATEMENT: >>>
+The app shall show a chart of the daily energy eaten with the goal line, the average, and the number of days within the goal.
+<<<
+
+[[/SECTION]]
+
+[[SECTION]]
+TITLE: Apple Health
+
+[REQUIREMENT]
+UID: REQ-HEALTH-001
+TITLE: Write workouts
+STATEMENT: >>>
+When the user finishes a workout, the app shall write the weight training and the cardio to Apple Health as workouts with their active energy.
+<<<
+
+[REQUIREMENT]
+UID: REQ-HEALTH-002
+TITLE: Write meals
+STATEMENT: >>>
+The app shall write the energy, the protein, the fat, and the carbohydrate of each meal to Apple Health.
+<<<
+
+[REQUIREMENT]
+UID: REQ-HEALTH-003
+TITLE: Read body weight and steps
+STATEMENT: >>>
+The app shall read the body weight and the step count from Apple Health.
+<<<
+
+[REQUIREMENT]
+UID: REQ-HEALTH-004
+TITLE: Delete from Apple Health
+STATEMENT: >>>
+When the user deletes a record in the app, the app shall delete the matching samples from Apple Health.
+<<<
+
+[[/SECTION]]
+
+[[SECTION]]
+TITLE: Settings and Data
+
+[REQUIREMENT]
+UID: REQ-SETTINGS-001
+TITLE: Set the daily goals
+STATEMENT: >>>
+The app shall let the user set the daily energy goal and the daily protein goal, each with the date from which it applies.
+<<<
+
+[REQUIREMENT]
+UID: REQ-SETTINGS-002
+TITLE: Call Claude without an API key
+STATEMENT: >>>
+The app shall call Claude through App Attest, so that the shipped app contains no API key. Only development builds shall accept a developer API key.
+<<<
+
+[REQUIREMENT]
+UID: REQ-SETTINGS-003
+TITLE: Sync through iCloud
+STATEMENT: >>>
+The app shall store records on the device and sync them through iCloud with the other devices of the same Apple Account.
+<<<
+
+[REQUIREMENT]
+UID: REQ-SETTINGS-004
+TITLE: Work offline
+STATEMENT: >>>
+The app shall let the user record workouts and meals without a network connection. The app shall queue the AI estimates until a connection is available.
+<<<
+
+[REQUIREMENT]
+UID: REQ-SETTINGS-005
+TITLE: Export records
+STATEMENT: >>>
+The app shall export the records as CSV files.
+<<<
+
+[[/SECTION]]
