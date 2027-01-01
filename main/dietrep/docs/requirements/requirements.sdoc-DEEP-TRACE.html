@@ -1,0 +1,5370 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  
+  <meta charset="UTF-8"/>
+  <meta name="keywords" content="strictdoc, documentation, documentation-tool, requirements-management, requirements, documentation-generator, requirement-specifications, requirements-engineering, technical-documentation, requirements-specification"/>
+  <meta name="description" content="strictdoc. Software for technical documentation and requirements management."/>
+  <meta name="strictdoc-export-type" content="static">
+  <meta name="strictdoc-document-level" content="3">
+
+  <link rel="shortcut icon" href="../../../_static/favicon.svg" type="image/svg+xml" />
+
+  
+  
+  <link rel="stylesheet" href="../../../_static/base.css"/>
+  <link rel="stylesheet" href="../../../_static/layout.css"/>
+  <link rel="stylesheet" href="../../../_static/content.css"/>
+  <link rel="stylesheet" href="../../../_static/node.css"/>
+  <link rel="stylesheet" href="../../../_static/node_content.css"/>
+  <link rel="stylesheet" href="../../../_static/element.css"/>
+  <link rel="stylesheet" href="../../../_static/form.css"/>
+  <link rel="stylesheet" href="../../../_static/autocomplete.css"/>
+  <link rel="stylesheet" href="../../../_static/requirement__temporary.css"/>
+  <link rel="stylesheet" href="../../../_static/autogen.css"/>
+  <link rel="stylesheet" href="../../../_static/pygments.css"/>
+  
+  <link rel="stylesheet" href="../../../_static/requirement-tree.css"/>
+
+
+  
+  
+  
+  
+
+  
+  
+  <script src="../../../_static/app_core.js"></script>
+
+  <script src="../../../_static/dropdown_menu.js"></script>
+  <script src="../../../_static/resizable_bar.js"></script>
+  <script src="../../../_static/collapsible_toc.js"></script>
+  <script src="../../../_static/project_tree_preserve_scroll.js"></script>
+  <script src="../../../_static/toc_highlighting.js"></script><script id="MathJax-script" async src="../../../_static/mathjax/tex-mml-chtml.js"></script><script src="../../../_static/mermaid/mermaid.min.js"></script>
+    <script type="module">
+      mermaid.initialize({ startOnLoad: true });
+    </script><script src="../../../_static/plantuml/viz-global.js"></script>
+    <script src="../../../_static/plantuml/plantuml-core.js"></script>
+    <script src="../../../_static/plantuml/plantuml.js"></script>
+    <script>
+      window.strictdocRenderPlantUML().catch(console.error);
+    </script>
+  <script src="../../../_static/zoomable.js"></script>
+  
+  
+  
+
+
+  <title>DietRep Requirements - Deep Traceability</title>
+
+  
+</head>
+
+<body data-viewtype="deep_traceability" data-turbo="false"><div class="mars">
+  
+</div>
+
+  <div class="layout" id="layout">
+
+    <nav class="layout_nav">
+      
+  <div class="nav">
+
+
+
+  <a
+    data-link="index"
+    class="nav_button"
+    
+    href="../../../index.html"
+    title="Project index"
+    data-testid="project-tree-link-project-index"
+  >
+    <svg
+  class="svg_icon"
+  viewBox="0 0 16 16"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.5"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <line x1="9" y1="4" x2="7" y2="4"></line>
+  <line x1="12" y1="9" x2="12" y2="7"></line>
+  <line x1="6" y1="10" x2="10" y2="6"></line>
+  <circle cx="4" cy="12" r="2.25"></circle>
+  <circle cx="12" cy="4" r="2.25"></circle>
+  <circle cx="4" cy="4" r="2.25"></circle>
+  <circle cx="12" cy="12" r="2.25"></circle>
+</svg>
+  </a><a
+    data-link="traceability-matrix"
+    class="nav_button"
+    
+    href="../../../traceability_matrix.html"
+    title="Traceability matrix"
+    data-testid="project-tree-link-requirements-coverage"
+  >
+    <svg
+  class="svg_icon"
+  viewBox="0 0 16 16"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.5"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <line x1="2" y1="11" x2="14" y2="11"></line>
+  <line x1="10" y1="8" x2="14" y2="8"></line>
+  <line x1="2" y1="14" x2="14" y2="14"></line>
+  <polyline points="2 6 4.5 8 9.5 2"></polyline>
+</svg>
+  </a><a
+    data-link="source_coverage"
+    class="nav_button"
+    
+    href="../../../source_coverage.html"
+    title="Source coverage"
+    data-testid="project-tree-link-source-coverage"
+  >
+    <svg
+  class="svg_icon"
+  viewBox="0 0 16 16"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.5"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M6,2 C5.5,2 5,2 5,2 C4.5,2 4,2.5 4,3 C4,5 4,6 4,6 C4,6.5 3.5,7.5 2,8 C3.5,8.5 4,9.5 4,10 C4,10 4,11 4,13 C4,13.5 4.5,14 5,14 C5,14 5.5,14 6,14"></path>
+  <line x1="8" y1="8" x2="14" y2="8"></line>
+  <line x1="10" y1="4" x2="14" y2="4"></line>
+  <line x1="10" y1="12" x2="14" y2="12"></line>
+</svg>
+  </a><a
+    data-link="project_configuration"
+    class="nav_button nav_bottom_group"
+    
+    href="../../../project_configuration.html"
+    title="Project configuration"
+    data-testid="project-configuration-link"
+  >
+    <svg
+  class="svg_icon"
+  viewBox="0 0 16 16"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.5"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M8,1 C8.56595772,1 9.11622811,1.06716542 9.64327511,1.19396018 C9.27781264,2.10325869 9.62708769,3.16589683 10.5,3.66987298 C11.372148,4.17340786 12.4659042,3.94541131 13.0707641,3.17626249 C13.8269351,3.96873681 14.3981481,4.94006734 14.7160129,6.01990491 C13.7451026,6.15884208 13,6.99240703 13,8 C13,9.00759297 13.7451026,9.84115792 14.7143711,9.97975825 C14.3981481,11.0599327 13.8269351,12.0312632 13.0711579,12.8253027 C12.4659042,12.0545887 11.372148,11.8265921 10.5,12.330127 C9.62708769,12.8341032 9.27781264,13.8967413 9.64305495,14.8056672 C9.11622811,14.9328346 8.56595772,15 8,15 C7.43404228,15 6.88377189,14.9328346 6.35672489,14.8060398 C6.72218736,13.8967413 6.37291231,12.8341032 5.5,12.330127 C4.62785201,11.8265921 3.53409577,12.0545887 2.9292359,12.8237375 C2.1730649,12.0312632 1.60185189,11.0599327 1.28398706,9.98009509 C2.25486237,9.84119716 3,9.00761669 3,8 C3,6.99238331 2.25486237,6.15880284 1.2855605,6.02023197 C1.60185189,4.94006734 2.1730649,3.96873681 2.9288421,3.17469733 C3.53409577,3.94541131 4.62785201,4.17340786 5.5,3.66987298 C6.37291231,3.16589683 6.72218736,2.10325869 6.35694505,1.19433282 C6.88377189,1.06716542 7.43404228,1 8,1 Z M8,6 C6.8954305,6 6,6.8954305 6,8 C6,9.1045695 6.8954305,10 8,10 C9.1045695,10 10,9.1045695 10,8 C10,6.8954305 9.1045695,6 8,6 Z"></path>
+</svg>
+  </a>
+</div>
+
+    </nav>
+
+    <aside class="layout_tree">
+      
+  
+
+
+
+<div
+  js-resizable_bar="tree"
+  data-state="open"
+  data-position="left"
+>
+
+<div class="project_tree_with_ad">
+  <turbo-frame id="frame_aside_project_tree">
+  <div
+    class="tree"
+    js-project_tree_preserve_scroll="tree"
+    data-project-title="DietRep"
+    data-testid="aside-project-tree"
+  >
+    
+        
+          <div
+            class="tree_folder"
+            data-level="0"
+            data-testid="tree-folder-item"
+          >
+          <span class="tree_folder_path">/</span>
+          </div>
+        
+      
+        
+          <div
+            class="tree_folder"
+            data-level="1"
+            data-testid="tree-folder-item"
+          >
+          <span class="tree_folder_path">/docs/</span>
+          </div>
+        
+      
+        
+          <div
+            class="tree_folder"
+            data-level="2"
+            data-testid="tree-folder-item"
+          >
+          <span class="tree_folder_path">/docs/requirements/</span>
+          </div>
+        
+      
+        
+        <a
+          href="../../../dietrep/docs/requirements/requirements.sdoc-DEEP-TRACE.html"
+          class="tree_item"
+          
+          active="true"
+          
+          data-folder="requirements"
+          data-testid="tree-document-link"
+        >
+          <svg
+  class="svg_icon"
+  viewBox="0 0 16 16"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.5"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d=" M13,13 L13,8 C13,7.5 12.6,7 12,7 L9,7 C8.5,7 8,6.5 8,6 L8,3 C8,2.5 7.5,2 7,2 L4,2 C3.5,2 3,2.5 3,3 L3,13 C3,13.5 3.5,14 4,14 L12,14 C12.6,14 13,13.5 13,13 Z M13,9 L13,8 C13,7.5 13,7 12.5,6.5 L8.5,2.5 C8,2 7.5,2 7,2 L6,2"></path>
+</svg>
+          <div
+            class="document_title"
+            title="DietRep Requirements"
+            data-file_name="requirements.sdoc"
+          >DietRep Requirements</div>
+        </a>
+        
+        
+        
+        
+      </div>
+</turbo-frame>
+  
+  <div id="ethical-ad-placement"></div>
+</div>
+</div>
+
+    </aside><aside
+        data-position="right"
+        class="layout_toc"
+      >
+        
+  
+
+
+
+<div
+  js-resizable_bar="toc"
+  data-state="open"
+  data-position="right"
+>
+<turbo-frame
+  id="frame-toc"
+  style="display: contents"
+>
+      <ul
+      data-testid="toc-list"
+      js-collapsible_list="list"
+      class="toc"
+      id="toc"
+      data-js-draggable-list><li data-nodeid="755a04ad7d764f3fab54da33a6eb6ad4">
+        <a
+          href="#1-Weight-Training"
+          anchor="1-Weight-Training"
+          data-turbo="false"
+        >
+          <span class="toc-section-number">
+            1
+          </span>Weight Training
+            </a><ul><li data-nodeid="7b298a78e9c545ccaac43a196e49f4a5">
+        <a
+          href="#REQ-SET-001"
+          anchor="REQ-SET-001"
+          data-turbo="false"
+        >
+          <span class="toc-section-number">
+            1.1
+          </span>Record a set
+            </a></li><li data-nodeid="8f4313f3e1a5441c8584943080ed215f">
+        <a
+          href="#REQ-SET-002"
+          anchor="REQ-SET-002"
+          data-turbo="false"
+        >
+          <span class="toc-section-number">
+            1.2
+          </span>Prefill the previous session
+            </a></li><li data-nodeid="b7c47b72c7634481823116d0556d3ab9">
+        <a
+          href="#REQ-SET-003"
+          anchor="REQ-SET-003"
+          data-turbo="false"
+        >
+          <span class="toc-section-number">
+            1.3
+          </span>Adjust weight and repetitions
+            </a></li><li data-nodeid="43edc63812324908839feae15a4d1ab5">
+        <a
+          href="#REQ-SET-004"
+          anchor="REQ-SET-004"
+          data-turbo="false"
+        >
+          <span class="toc-section-number">
+            1.4
+          </span>Complete a set with one tap
+            </a></li><li data-nodeid="ed0dba692c62408b93bbd3064b2c10af">
+        <a
+          href="#REQ-SET-005"
+          anchor="REQ-SET-005"
+          data-turbo="false"
+        >
+          <span class="toc-section-number">
+            1.5
+          </span>Manage exercises
+            </a></li><li data-nodeid="d88c5f77b29947bb8f753588b3e5d894">
+        <a
+          href="#REQ-SET-006"
+          anchor="REQ-SET-006"
+          data-turbo="false"
+        >
+          <span class="toc-section-number">
+            1.6
+          </span>Save a menu
+            </a></li></ul>
+            </li><li data-nodeid="b312b5dee31840c7b72a0254c46ed35c">
+        <a
+          href="#2-Rest-Timer"
+          anchor="2-Rest-Timer"
+          data-turbo="false"
+        >
+          <span class="toc-section-number">
+            2
+          </span>Rest Timer
+            </a><ul><li data-nodeid="58d5786a38cc4a82981ac273e8a67551">
+        <a
+          href="#REQ-REST-001"
+          anchor="REQ-REST-001"
+          data-turbo="false"
+        >
+          <span class="toc-section-number">
+            2.1
+          </span>Start the rest timer after a set
+            </a></li><li data-nodeid="390b516e26944a6996a56a724253e07c">
+        <a
+          href="#REQ-REST-002"
+          anchor="REQ-REST-002"
+          data-turbo="false"
+        >
+          <span class="toc-section-number">
+            2.2
+          </span>Adjust the running rest timer
+            </a></li><li data-nodeid="7bc026eedf1f4540aec06e857ecc88e4">
+        <a
+          href="#REQ-REST-003"
+          anchor="REQ-REST-003"
+          data-turbo="false"
+        >
+          <span class="toc-section-number">
+            2.3
+          </span>Notify when the rest ends
+            </a></li><li data-nodeid="25a683724c3a42aaa90c17995a1fccb3">
+        <a
+          href="#REQ-REST-004"
+          anchor="REQ-REST-004"
+          data-turbo="false"
+        >
+          <span class="toc-section-number">
+            2.4
+          </span>Show the rest on the Lock Screen
+            </a></li><li data-nodeid="ed499a67a0bd418e96757073284ea603">
+        <a
+          href="#REQ-REST-005"
+          anchor="REQ-REST-005"
+          data-turbo="false"
+        >
+          <span class="toc-section-number">
+            2.5
+          </span>Show the workout duration
+            </a></li></ul>
+            </li><li data-nodeid="24d10148192e488c8ab04d3dd118efb7">
+        <a
+          href="#3-Cardio"
+          anchor="3-Cardio"
+          data-turbo="false"
+        >
+          <span class="toc-section-number">
+            3
+          </span>Cardio
+            </a><ul><li data-nodeid="7e661db0688c4fa280fdf1302ac1eac9">
+        <a
+          href="#REQ-CARDIO-001"
+          anchor="REQ-CARDIO-001"
+          data-turbo="false"
+        >
+          <span class="toc-section-number">
+            3.1
+          </span>Record cardio by type
+            </a></li><li data-nodeid="5e528e2e16634da2b582dc25522f5956">
+        <a
+          href="#REQ-CARDIO-002"
+          anchor="REQ-CARDIO-002"
+          data-turbo="false"
+        >
+          <span class="toc-section-number">
+            3.2
+          </span>Record segments
+            </a></li><li data-nodeid="2b26b78416d2472e986592762ac13604">
+        <a
+          href="#REQ-CARDIO-003"
+          anchor="REQ-CARDIO-003"
+          data-turbo="false"
+        >
+          <span class="toc-section-number">
+            3.3
+          </span>Estimate cardio energy
+            </a></li></ul>
+            </li><li data-nodeid="c764cacc73c2499c8677bf00b75653fe">
+        <a
+          href="#4-Meals"
+          anchor="4-Meals"
+          data-turbo="false"
+        >
+          <span class="toc-section-number">
+            4
+          </span>Meals
+            </a><ul><li data-nodeid="acc1d79ae5be4d43a46db48f33569aa6">
+        <a
+          href="#REQ-MEAL-001"
+          anchor="REQ-MEAL-001"
+          data-turbo="false"
+        >
+          <span class="toc-section-number">
+            4.1
+          </span>Estimate a meal from a photo
+            </a></li><li data-nodeid="69147fa145c9449c827772ceb77e4c39">
+        <a
+          href="#REQ-MEAL-002"
+          anchor="REQ-MEAL-002"
+          data-turbo="false"
+        >
+          <span class="toc-section-number">
+            4.2
+          </span>Edit the estimate
+            </a></li><li data-nodeid="959aaa7e28e6498180fe301d6fe030aa">
+        <a
+          href="#REQ-MEAL-003"
+          anchor="REQ-MEAL-003"
+          data-turbo="false"
+        >
+          <span class="toc-section-number">
+            4.3
+          </span>Record a favorite meal
+            </a></li><li data-nodeid="21538a0dbf2940d4bea7ebb3e2069694">
+        <a
+          href="#REQ-MEAL-004"
+          anchor="REQ-MEAL-004"
+          data-turbo="false"
+        >
+          <span class="toc-section-number">
+            4.4
+          </span>Record a meal by text
+            </a></li><li data-nodeid="f87d51d3276145ee9bb8f7d63d9edf53">
+        <a
+          href="#REQ-MEAL-005"
+          anchor="REQ-MEAL-005"
+          data-turbo="false"
+        >
+          <span class="toc-section-number">
+            4.5
+          </span>Keep the meal photo
+            </a></li></ul>
+            </li><li data-nodeid="44a95763a1ba4ef3a62feec3e2e2016d">
+        <a
+          href="#5-AI-Coach"
+          anchor="5-AI-Coach"
+          data-turbo="false"
+        >
+          <span class="toc-section-number">
+            5
+          </span>AI Coach
+            </a><ul><li data-nodeid="73d8a4866f2245acaac0dddde2a8de47">
+        <a
+          href="#REQ-COACH-001"
+          anchor="REQ-COACH-001"
+          data-turbo="false"
+        >
+          <span class="toc-section-number">
+            5.1
+          </span>Propose a menu
+            </a></li><li data-nodeid="a96ff5362a1543aa84278a3875498de3">
+        <a
+          href="#REQ-COACH-002"
+          anchor="REQ-COACH-002"
+          data-turbo="false"
+        >
+          <span class="toc-section-number">
+            5.2
+          </span>Save a proposed menu
+            </a></li><li data-nodeid="ecf90798028b4dd4a44518481d3430dc">
+        <a
+          href="#REQ-COACH-003"
+          anchor="REQ-COACH-003"
+          data-turbo="false"
+        >
+          <span class="toc-section-number">
+            5.3
+          </span>Discuss a menu
+            </a></li></ul>
+            </li><li data-nodeid="1818417697db42d7aef1f39958470232">
+        <a
+          href="#6-Today"
+          anchor="6-Today"
+          data-turbo="false"
+        >
+          <span class="toc-section-number">
+            6
+          </span>Today
+            </a><ul><li data-nodeid="c203ea8e0dca45fd98b676fdea9b008a">
+        <a
+          href="#REQ-TODAY-001"
+          anchor="REQ-TODAY-001"
+          data-turbo="false"
+        >
+          <span class="toc-section-number">
+            6.1
+          </span>Show the remaining energy
+            </a></li><li data-nodeid="64effd9e2ab547b7a5d3f06f4981fa30">
+        <a
+          href="#REQ-TODAY-002"
+          anchor="REQ-TODAY-002"
+          data-turbo="false"
+        >
+          <span class="toc-section-number">
+            6.2
+          </span>Show today&#39;s totals
+            </a></li><li data-nodeid="a2502819c03148ce8e7cd096acb49ee5">
+        <a
+          href="#REQ-TODAY-003"
+          anchor="REQ-TODAY-003"
+          data-turbo="false"
+        >
+          <span class="toc-section-number">
+            6.3
+          </span>Show the body weight
+            </a></li><li data-nodeid="d6442c254bc5472eba6ffbc33a737316">
+        <a
+          href="#REQ-TODAY-004"
+          anchor="REQ-TODAY-004"
+          data-turbo="false"
+        >
+          <span class="toc-section-number">
+            6.4
+          </span>Start today&#39;s menu
+            </a></li></ul>
+            </li><li data-nodeid="8c16fd18b8644b13912a63f3287b0ef7">
+        <a
+          href="#7-History"
+          anchor="7-History"
+          data-turbo="false"
+        >
+          <span class="toc-section-number">
+            7
+          </span>History
+            </a><ul><li data-nodeid="60eefa171d734a9bbb38d8976e4b7e76">
+        <a
+          href="#REQ-HISTORY-001"
+          anchor="REQ-HISTORY-001"
+          data-turbo="false"
+        >
+          <span class="toc-section-number">
+            7.1
+          </span>Show the calendar
+            </a></li><li data-nodeid="40f2cd5c13c6479290f34f691a4006dc">
+        <a
+          href="#REQ-HISTORY-002"
+          anchor="REQ-HISTORY-002"
+          data-turbo="false"
+        >
+          <span class="toc-section-number">
+            7.2
+          </span>Show a day
+            </a></li><li data-nodeid="eb99fe15eecb49e68202b6fb5c87debb">
+        <a
+          href="#REQ-HISTORY-003"
+          anchor="REQ-HISTORY-003"
+          data-turbo="false"
+        >
+          <span class="toc-section-number">
+            7.3
+          </span>Show the weight progression
+            </a></li><li data-nodeid="014a02aa83d44d32a17b4e3a4cae2ada">
+        <a
+          href="#REQ-HISTORY-004"
+          anchor="REQ-HISTORY-004"
+          data-turbo="false"
+        >
+          <span class="toc-section-number">
+            7.4
+          </span>Show the energy trend
+            </a></li></ul>
+            </li><li data-nodeid="deee5315a5c84c5f8e4ed23e5a3d051e">
+        <a
+          href="#8-Apple-Health"
+          anchor="8-Apple-Health"
+          data-turbo="false"
+        >
+          <span class="toc-section-number">
+            8
+          </span>Apple Health
+            </a><ul><li data-nodeid="47bacedb4a154ab98819544215208f75">
+        <a
+          href="#REQ-HEALTH-001"
+          anchor="REQ-HEALTH-001"
+          data-turbo="false"
+        >
+          <span class="toc-section-number">
+            8.1
+          </span>Write workouts
+            </a></li><li data-nodeid="f70204f187204a0b916a1a535d7622ad">
+        <a
+          href="#REQ-HEALTH-002"
+          anchor="REQ-HEALTH-002"
+          data-turbo="false"
+        >
+          <span class="toc-section-number">
+            8.2
+          </span>Write meals
+            </a></li><li data-nodeid="c85d5590e5d544c789901d935d562aae">
+        <a
+          href="#REQ-HEALTH-003"
+          anchor="REQ-HEALTH-003"
+          data-turbo="false"
+        >
+          <span class="toc-section-number">
+            8.3
+          </span>Read body weight and steps
+            </a></li><li data-nodeid="3305e567c5764a9c8e3111ff059abb7d">
+        <a
+          href="#REQ-HEALTH-004"
+          anchor="REQ-HEALTH-004"
+          data-turbo="false"
+        >
+          <span class="toc-section-number">
+            8.4
+          </span>Delete from Apple Health
+            </a></li></ul>
+            </li><li data-nodeid="07e9af56b7174d37a7d407713a332e1d">
+        <a
+          href="#9-Settings-and-Data"
+          anchor="9-Settings-and-Data"
+          data-turbo="false"
+        >
+          <span class="toc-section-number">
+            9
+          </span>Settings and Data
+            </a><ul><li data-nodeid="fe90ef7c14f34717b1be0811cd431578">
+        <a
+          href="#REQ-SETTINGS-001"
+          anchor="REQ-SETTINGS-001"
+          data-turbo="false"
+        >
+          <span class="toc-section-number">
+            9.1
+          </span>Set the daily goals
+            </a></li><li data-nodeid="a3e6491d229f4ccbb9f2e2e2be943f8e">
+        <a
+          href="#REQ-SETTINGS-002"
+          anchor="REQ-SETTINGS-002"
+          data-turbo="false"
+        >
+          <span class="toc-section-number">
+            9.2
+          </span>Call Claude without an API key
+            </a></li><li data-nodeid="8ab658a9bc3a4803b97d852f1454a07f">
+        <a
+          href="#REQ-SETTINGS-003"
+          anchor="REQ-SETTINGS-003"
+          data-turbo="false"
+        >
+          <span class="toc-section-number">
+            9.3
+          </span>Sync through iCloud
+            </a></li><li data-nodeid="de8fc746c1024581b3ac9ca2fc92648e">
+        <a
+          href="#REQ-SETTINGS-004"
+          anchor="REQ-SETTINGS-004"
+          data-turbo="false"
+        >
+          <span class="toc-section-number">
+            9.4
+          </span>Work offline
+            </a></li><li data-nodeid="66a4e3af34144f6db7963dfccb9219de">
+        <a
+          href="#REQ-SETTINGS-005"
+          anchor="REQ-SETTINGS-005"
+          data-turbo="false"
+        >
+          <span class="toc-section-number">
+            9.5
+          </span>Export records
+            </a></li></ul>
+            </li></ul>
+</turbo-frame>
+</div>
+
+      </aside><header class="layout_header">
+      <div class="header">
+
+  
+  <div
+    class="header__project_name"
+    id="header-project-name"
+    title="DietRep"
+  >DietRep
+  </div>
+
+  
+      <svg
+  class="svg_icon"
+  viewBox="0 0 20 20"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.5"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+  >
+  <path d="M12.5 4.5l-5 11"></path>
+</svg>
+      <turbo-frame id="header_document_title">
+  <svg
+  class="svg_icon"
+  viewBox="0 0 16 16"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.5"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d=" M13,13 L13,8 C13,7.5 12.6,7 12,7 L9,7 C8.5,7 8,6.5 8,6 L8,3 C8,2.5 7.5,2 7,2 L4,2 C3.5,2 3,2.5 3,3 L3,13 C3,13.5 3.5,14 4,14 L12,14 C12.6,14 13,13.5 13,13 Z M13,9 L13,8 C13,7.5 13,7 12.5,6.5 L8.5,2.5 C8,2 7.5,2 7,2 L6,2"></path>
+</svg>
+  <div
+    class="header__document_title"
+    title="DietRep Requirements"
+  >
+    DietRep Requirements
+  </div>
+</turbo-frame>
+    
+      <svg
+  class="svg_icon"
+  viewBox="0 0 20 20"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.5"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+  >
+  <path d="M12.5 4.5l-5 11"></path>
+</svg>
+      <turbo-frame
+  id="frame-viewtype-menu"
+  style="display: contents"
+>
+  <div class="viewtype">
+  <div
+    id="viewtype_handler"
+    class="viewtype__handler"
+    data-dropdown-handler
+    aria-expanded="false"
+    aria-controls="viewtype_menu"
+  >
+    <span>Deep Traceability</span>
+    <svg
+  class="svg_icon"
+  viewBox="0 0 16 16"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.5"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M5 10l3 3 3-3M5 6l3-3 3 3"></path>
+</svg>
+  </div>
+  <menu
+    id="viewtype_menu"
+    class="dropdown_menu"
+    aria-hidden="true"
+    aria-labelledby="viewtype_handler"
+  >
+    <li class="dropdown_menu_header">VIEWS</li>
+    <li>
+      <a
+        data-viewtype_link="document"
+        class="dropdown_menu_item"
+        title="Go to Document view"
+        href="../../../dietrep/docs/requirements/requirements.sdoc.html">
+      Document</a>
+    </li><li>
+      <a
+        data-viewtype_link="table"
+        class="dropdown_menu_item"
+        title="Go to Table view"
+        href="../../../dietrep/docs/requirements/requirements.sdoc-TABLE.html">
+      Table</a>
+    </li><li>
+      <a
+        data-viewtype_link="traceability"
+        class="dropdown_menu_item"
+        title="Go to Traceability view"
+        href="../../../dietrep/docs/requirements/requirements.sdoc-TRACE.html">
+      Traceability</a>
+    </li><li>
+      <a
+        data-viewtype_link="deep_traceability"
+        class="dropdown_menu_item"
+        title="Go to Deep Traceability view"
+        href="../../../dietrep/docs/requirements/requirements.sdoc-DEEP-TRACE.html">
+      Deep Traceability</a>
+    </li></menu>
+</div>
+</turbo-frame>
+    
+  <div class="header__placeholder" data-testid="header-placeholder" id="header-placeholder"></div>
+
+  </div>
+    </header>
+
+    <main class="layout_main">
+      
+  <div
+    class="main"
+    js-pan_with_space="true"
+  >
+    
+
+<div class="tags"></div>
+    <div class="content">
+          <section class="content_section">
+            <div class="content_item" data-role="parents">
+</div>
+            <div class="content_item" data-role="current">
+
+
+
+  <sdoc-node
+    node-style="card"
+    node-role="requirement"
+      node-type="SECTION"
+    data-testid="node-requirement"
+  >
+
+    
+    <sdoc-anchor
+  id="1-Weight-Training"
+  data-anchor="1-Weight-Training"
+  node-role="requirement"
+  
+  
+>
+  </sdoc-anchor>
+
+    
+    
+
+
+<sdoc-node-content
+  node-view="simple"
+  data-level="1"
+  data-testid="requirement-style-simple"
+>
+  
+  
+  
+  <sdoc-node-title
+    data-level="1"
+  >
+    <h2><sdoc-autogen>1.&nbsp;Weight Training</sdoc-autogen></h2>
+  </sdoc-node-title>
+
+
+  
+  
+</sdoc-node-content>
+
+
+    </sdoc-node></div>
+            <div class="content_item" data-role="children">
+</div>
+          </section>
+          <section class="content_section">
+            <div class="content_item" data-role="parents">
+</div>
+            <div class="content_item" data-role="current">
+
+
+
+  <sdoc-node
+    node-style="card"
+    node-role="requirement"
+      node-type="REQUIREMENT"
+    data-testid="node-requirement"
+  >
+
+    
+    <sdoc-anchor
+  id="REQ-SET-001"
+  data-anchor="REQ-SET-001"
+  node-role="requirement"
+  data-uid="REQ-SET-001"
+  
+  
+>
+  
+  <div class="anchor_block" data-testid="anchor_hover_button">
+    
+      
+<div
+  class="anchor_button"
+  title="Click to copy"
+  data-testid="section-anchor-button"
+  data-copy-clipboard-target="button"
+  data-anchor-id="REQ-SET-001"
+>
+  <span class="anchor_base_icon" data-copy-clipboard-target="copyIcon">
+    <span class="svg_icon_not_hover_visible"><svg
+  class="svg_icon"
+  viewBox="0 0 16 16"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.5"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <circle cx="8" cy="3" r="1"></circle>
+  <line x1="8" y1="4" x2="8" y2="14.5"></line>
+  <path d="M5.5,6 C5.5,6 7,6 10.5,6 C10.5,6 5.5,6 5.5,6 Z"/>
+  <path d="M2,11 C3,10 3.5,9.5 3.5,9.5 C3.5,12 5,13 8,13 C11,13 12.5,12 12.5,9.5 C12.5,9.5 13,10 14,11"/>
+</svg></span>
+    <span class="svg_icon_hover_visible"><svg
+  class="svg_icon"
+  viewBox="0 0 16 16"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.5"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M8,2 L12,2 C13,2 14,3 14,4 L14,8 C14,9 13,10 12,10 L8,10 C7,10 6,9 6,8 L6,4 C6,3 7,2 8,2 Z"/>
+  <path d="M10,12 C10,13 9,14 8,14 L4,14 C3,14 2,13 2,12 L2,8 C2,7 3,6 4,6"/>
+</svg></span>
+  </span>
+  <div class="copy_to_clipboard-cover" data-copy-clipboard-target="cover"></div>
+  <span class="anchor_button_text">REQ-SET-001</span>
+</div>
+    </div></sdoc-anchor>
+
+    
+    
+
+
+<sdoc-node-content
+  node-view="simple"
+  data-level="1.1"
+  data-testid="requirement-style-simple"
+>
+  
+  
+  
+  <sdoc-node-title
+    data-level="1.1"
+  >
+    <sdoc-autogen>1.1.&nbsp;Record a set</sdoc-autogen>
+  </sdoc-node-title>
+
+
+  
+  <sdoc-node-uid><sdoc-autogen>REQ-SET-001</sdoc-autogen></sdoc-node-uid>
+  
+    <sdoc-node-field data-field-label="statement">
+      <sdoc-autogen><div class="document">
+<p>The app shall let the user record the exercise, the weight, and the repetitions of each set.</p>
+</div>
+</sdoc-autogen>
+    </sdoc-node-field>
+</sdoc-node-content>
+
+
+    </sdoc-node></div>
+            <div class="content_item" data-role="children">
+</div>
+          </section>
+          <section class="content_section">
+            <div class="content_item" data-role="parents">
+</div>
+            <div class="content_item" data-role="current">
+
+
+
+  <sdoc-node
+    node-style="card"
+    node-role="requirement"
+      node-type="REQUIREMENT"
+    data-testid="node-requirement"
+  >
+
+    
+    <sdoc-anchor
+  id="REQ-SET-002"
+  data-anchor="REQ-SET-002"
+  node-role="requirement"
+  data-uid="REQ-SET-002"
+  
+  
+>
+  
+  <div class="anchor_block" data-testid="anchor_hover_button">
+    
+      
+<div
+  class="anchor_button"
+  title="Click to copy"
+  data-testid="section-anchor-button"
+  data-copy-clipboard-target="button"
+  data-anchor-id="REQ-SET-002"
+>
+  <span class="anchor_base_icon" data-copy-clipboard-target="copyIcon">
+    <span class="svg_icon_not_hover_visible"><svg
+  class="svg_icon"
+  viewBox="0 0 16 16"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.5"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <circle cx="8" cy="3" r="1"></circle>
+  <line x1="8" y1="4" x2="8" y2="14.5"></line>
+  <path d="M5.5,6 C5.5,6 7,6 10.5,6 C10.5,6 5.5,6 5.5,6 Z"/>
+  <path d="M2,11 C3,10 3.5,9.5 3.5,9.5 C3.5,12 5,13 8,13 C11,13 12.5,12 12.5,9.5 C12.5,9.5 13,10 14,11"/>
+</svg></span>
+    <span class="svg_icon_hover_visible"><svg
+  class="svg_icon"
+  viewBox="0 0 16 16"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.5"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M8,2 L12,2 C13,2 14,3 14,4 L14,8 C14,9 13,10 12,10 L8,10 C7,10 6,9 6,8 L6,4 C6,3 7,2 8,2 Z"/>
+  <path d="M10,12 C10,13 9,14 8,14 L4,14 C3,14 2,13 2,12 L2,8 C2,7 3,6 4,6"/>
+</svg></span>
+  </span>
+  <div class="copy_to_clipboard-cover" data-copy-clipboard-target="cover"></div>
+  <span class="anchor_button_text">REQ-SET-002</span>
+</div>
+    </div></sdoc-anchor>
+
+    
+    
+
+
+<sdoc-node-content
+  node-view="simple"
+  data-level="1.2"
+  data-testid="requirement-style-simple"
+>
+  
+  
+  
+  <sdoc-node-title
+    data-level="1.2"
+  >
+    <sdoc-autogen>1.2.&nbsp;Prefill the previous session</sdoc-autogen>
+  </sdoc-node-title>
+
+
+  
+  <sdoc-node-uid><sdoc-autogen>REQ-SET-002</sdoc-autogen></sdoc-node-uid>
+  
+    <sdoc-node-field data-field-label="statement">
+      <sdoc-autogen><div class="document">
+<p>When the user starts an exercise, the app shall prefill the weight and repetitions of each set from the previous session of that exercise. Without a previous session, the app shall use the default values of the exercise.</p>
+</div>
+</sdoc-autogen>
+    </sdoc-node-field>
+</sdoc-node-content>
+
+
+    </sdoc-node></div>
+            <div class="content_item" data-role="children">
+</div>
+          </section>
+          <section class="content_section">
+            <div class="content_item" data-role="parents">
+</div>
+            <div class="content_item" data-role="current">
+
+
+
+  <sdoc-node
+    node-style="card"
+    node-role="requirement"
+      node-type="REQUIREMENT"
+    data-testid="node-requirement"
+  >
+
+    
+    <sdoc-anchor
+  id="REQ-SET-003"
+  data-anchor="REQ-SET-003"
+  node-role="requirement"
+  data-uid="REQ-SET-003"
+  
+  
+>
+  
+  <div class="anchor_block" data-testid="anchor_hover_button">
+    
+      
+<div
+  class="anchor_button"
+  title="Click to copy"
+  data-testid="section-anchor-button"
+  data-copy-clipboard-target="button"
+  data-anchor-id="REQ-SET-003"
+>
+  <span class="anchor_base_icon" data-copy-clipboard-target="copyIcon">
+    <span class="svg_icon_not_hover_visible"><svg
+  class="svg_icon"
+  viewBox="0 0 16 16"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.5"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <circle cx="8" cy="3" r="1"></circle>
+  <line x1="8" y1="4" x2="8" y2="14.5"></line>
+  <path d="M5.5,6 C5.5,6 7,6 10.5,6 C10.5,6 5.5,6 5.5,6 Z"/>
+  <path d="M2,11 C3,10 3.5,9.5 3.5,9.5 C3.5,12 5,13 8,13 C11,13 12.5,12 12.5,9.5 C12.5,9.5 13,10 14,11"/>
+</svg></span>
+    <span class="svg_icon_hover_visible"><svg
+  class="svg_icon"
+  viewBox="0 0 16 16"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.5"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M8,2 L12,2 C13,2 14,3 14,4 L14,8 C14,9 13,10 12,10 L8,10 C7,10 6,9 6,8 L6,4 C6,3 7,2 8,2 Z"/>
+  <path d="M10,12 C10,13 9,14 8,14 L4,14 C3,14 2,13 2,12 L2,8 C2,7 3,6 4,6"/>
+</svg></span>
+  </span>
+  <div class="copy_to_clipboard-cover" data-copy-clipboard-target="cover"></div>
+  <span class="anchor_button_text">REQ-SET-003</span>
+</div>
+    </div></sdoc-anchor>
+
+    
+    
+
+
+<sdoc-node-content
+  node-view="simple"
+  data-level="1.3"
+  data-testid="requirement-style-simple"
+>
+  
+  
+  
+  <sdoc-node-title
+    data-level="1.3"
+  >
+    <sdoc-autogen>1.3.&nbsp;Adjust weight and repetitions</sdoc-autogen>
+  </sdoc-node-title>
+
+
+  
+  <sdoc-node-uid><sdoc-autogen>REQ-SET-003</sdoc-autogen></sdoc-node-uid>
+  
+    <sdoc-node-field data-field-label="statement">
+      <sdoc-autogen><div class="document">
+<p>The app shall let the user change the weight and the repetitions with plus and minus buttons. The weight unit shall default to pounds, and the user shall be able to switch it to kilograms. Each exercise shall have its own weight step, which defaults to 5 lb.</p>
+</div>
+</sdoc-autogen>
+    </sdoc-node-field>
+</sdoc-node-content>
+
+
+    </sdoc-node></div>
+            <div class="content_item" data-role="children">
+</div>
+          </section>
+          <section class="content_section">
+            <div class="content_item" data-role="parents">
+</div>
+            <div class="content_item" data-role="current">
+
+
+
+  <sdoc-node
+    node-style="card"
+    node-role="requirement"
+      node-type="REQUIREMENT"
+    data-testid="node-requirement"
+  >
+
+    
+    <sdoc-anchor
+  id="REQ-SET-004"
+  data-anchor="REQ-SET-004"
+  node-role="requirement"
+  data-uid="REQ-SET-004"
+  
+  
+>
+  
+  <div class="anchor_block" data-testid="anchor_hover_button">
+    
+      
+<div
+  class="anchor_button"
+  title="Click to copy"
+  data-testid="section-anchor-button"
+  data-copy-clipboard-target="button"
+  data-anchor-id="REQ-SET-004"
+>
+  <span class="anchor_base_icon" data-copy-clipboard-target="copyIcon">
+    <span class="svg_icon_not_hover_visible"><svg
+  class="svg_icon"
+  viewBox="0 0 16 16"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.5"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <circle cx="8" cy="3" r="1"></circle>
+  <line x1="8" y1="4" x2="8" y2="14.5"></line>
+  <path d="M5.5,6 C5.5,6 7,6 10.5,6 C10.5,6 5.5,6 5.5,6 Z"/>
+  <path d="M2,11 C3,10 3.5,9.5 3.5,9.5 C3.5,12 5,13 8,13 C11,13 12.5,12 12.5,9.5 C12.5,9.5 13,10 14,11"/>
+</svg></span>
+    <span class="svg_icon_hover_visible"><svg
+  class="svg_icon"
+  viewBox="0 0 16 16"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.5"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M8,2 L12,2 C13,2 14,3 14,4 L14,8 C14,9 13,10 12,10 L8,10 C7,10 6,9 6,8 L6,4 C6,3 7,2 8,2 Z"/>
+  <path d="M10,12 C10,13 9,14 8,14 L4,14 C3,14 2,13 2,12 L2,8 C2,7 3,6 4,6"/>
+</svg></span>
+  </span>
+  <div class="copy_to_clipboard-cover" data-copy-clipboard-target="cover"></div>
+  <span class="anchor_button_text">REQ-SET-004</span>
+</div>
+    </div></sdoc-anchor>
+
+    
+    
+
+
+<sdoc-node-content
+  node-view="simple"
+  data-level="1.4"
+  data-testid="requirement-style-simple"
+>
+  
+  
+  
+  <sdoc-node-title
+    data-level="1.4"
+  >
+    <sdoc-autogen>1.4.&nbsp;Complete a set with one tap</sdoc-autogen>
+  </sdoc-node-title>
+
+
+  
+  <sdoc-node-uid><sdoc-autogen>REQ-SET-004</sdoc-autogen></sdoc-node-uid>
+  
+    <sdoc-node-field data-field-label="statement">
+      <sdoc-autogen><div class="document">
+<p>The app shall let the user mark a set as done with a single tap.</p>
+</div>
+</sdoc-autogen>
+    </sdoc-node-field>
+</sdoc-node-content>
+
+
+    </sdoc-node></div>
+            <div class="content_item" data-role="children">
+</div>
+          </section>
+          <section class="content_section">
+            <div class="content_item" data-role="parents">
+</div>
+            <div class="content_item" data-role="current">
+
+
+
+  <sdoc-node
+    node-style="card"
+    node-role="requirement"
+      node-type="REQUIREMENT"
+    data-testid="node-requirement"
+  >
+
+    
+    <sdoc-anchor
+  id="REQ-SET-005"
+  data-anchor="REQ-SET-005"
+  node-role="requirement"
+  data-uid="REQ-SET-005"
+  
+  
+>
+  
+  <div class="anchor_block" data-testid="anchor_hover_button">
+    
+      
+<div
+  class="anchor_button"
+  title="Click to copy"
+  data-testid="section-anchor-button"
+  data-copy-clipboard-target="button"
+  data-anchor-id="REQ-SET-005"
+>
+  <span class="anchor_base_icon" data-copy-clipboard-target="copyIcon">
+    <span class="svg_icon_not_hover_visible"><svg
+  class="svg_icon"
+  viewBox="0 0 16 16"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.5"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <circle cx="8" cy="3" r="1"></circle>
+  <line x1="8" y1="4" x2="8" y2="14.5"></line>
+  <path d="M5.5,6 C5.5,6 7,6 10.5,6 C10.5,6 5.5,6 5.5,6 Z"/>
+  <path d="M2,11 C3,10 3.5,9.5 3.5,9.5 C3.5,12 5,13 8,13 C11,13 12.5,12 12.5,9.5 C12.5,9.5 13,10 14,11"/>
+</svg></span>
+    <span class="svg_icon_hover_visible"><svg
+  class="svg_icon"
+  viewBox="0 0 16 16"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.5"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M8,2 L12,2 C13,2 14,3 14,4 L14,8 C14,9 13,10 12,10 L8,10 C7,10 6,9 6,8 L6,4 C6,3 7,2 8,2 Z"/>
+  <path d="M10,12 C10,13 9,14 8,14 L4,14 C3,14 2,13 2,12 L2,8 C2,7 3,6 4,6"/>
+</svg></span>
+  </span>
+  <div class="copy_to_clipboard-cover" data-copy-clipboard-target="cover"></div>
+  <span class="anchor_button_text">REQ-SET-005</span>
+</div>
+    </div></sdoc-anchor>
+
+    
+    
+
+
+<sdoc-node-content
+  node-view="simple"
+  data-level="1.5"
+  data-testid="requirement-style-simple"
+>
+  
+  
+  
+  <sdoc-node-title
+    data-level="1.5"
+  >
+    <sdoc-autogen>1.5.&nbsp;Manage exercises</sdoc-autogen>
+  </sdoc-node-title>
+
+
+  
+  <sdoc-node-uid><sdoc-autogen>REQ-SET-005</sdoc-autogen></sdoc-node-uid>
+  
+    <sdoc-node-field data-field-label="statement">
+      <sdoc-autogen><div class="document">
+<p>The app shall let the user add and edit exercises. The app shall ship with a default list of exercises.</p>
+</div>
+</sdoc-autogen>
+    </sdoc-node-field>
+</sdoc-node-content>
+
+
+    </sdoc-node></div>
+            <div class="content_item" data-role="children">
+</div>
+          </section>
+          <section class="content_section">
+            <div class="content_item" data-role="parents">
+</div>
+            <div class="content_item" data-role="current">
+
+
+
+  <sdoc-node
+    node-style="card"
+    node-role="requirement"
+      node-type="REQUIREMENT"
+    data-testid="node-requirement"
+  >
+
+    
+    <sdoc-anchor
+  id="REQ-SET-006"
+  data-anchor="REQ-SET-006"
+  node-role="requirement"
+  data-uid="REQ-SET-006"
+  
+  
+>
+  
+  <div class="anchor_block" data-testid="anchor_hover_button">
+    
+      
+<div
+  class="anchor_button"
+  title="Click to copy"
+  data-testid="section-anchor-button"
+  data-copy-clipboard-target="button"
+  data-anchor-id="REQ-SET-006"
+>
+  <span class="anchor_base_icon" data-copy-clipboard-target="copyIcon">
+    <span class="svg_icon_not_hover_visible"><svg
+  class="svg_icon"
+  viewBox="0 0 16 16"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.5"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <circle cx="8" cy="3" r="1"></circle>
+  <line x1="8" y1="4" x2="8" y2="14.5"></line>
+  <path d="M5.5,6 C5.5,6 7,6 10.5,6 C10.5,6 5.5,6 5.5,6 Z"/>
+  <path d="M2,11 C3,10 3.5,9.5 3.5,9.5 C3.5,12 5,13 8,13 C11,13 12.5,12 12.5,9.5 C12.5,9.5 13,10 14,11"/>
+</svg></span>
+    <span class="svg_icon_hover_visible"><svg
+  class="svg_icon"
+  viewBox="0 0 16 16"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.5"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M8,2 L12,2 C13,2 14,3 14,4 L14,8 C14,9 13,10 12,10 L8,10 C7,10 6,9 6,8 L6,4 C6,3 7,2 8,2 Z"/>
+  <path d="M10,12 C10,13 9,14 8,14 L4,14 C3,14 2,13 2,12 L2,8 C2,7 3,6 4,6"/>
+</svg></span>
+  </span>
+  <div class="copy_to_clipboard-cover" data-copy-clipboard-target="cover"></div>
+  <span class="anchor_button_text">REQ-SET-006</span>
+</div>
+    </div></sdoc-anchor>
+
+    
+    
+
+
+<sdoc-node-content
+  node-view="simple"
+  data-level="1.6"
+  data-testid="requirement-style-simple"
+>
+  
+  
+  
+  <sdoc-node-title
+    data-level="1.6"
+  >
+    <sdoc-autogen>1.6.&nbsp;Save a menu</sdoc-autogen>
+  </sdoc-node-title>
+
+
+  
+  <sdoc-node-uid><sdoc-autogen>REQ-SET-006</sdoc-autogen></sdoc-node-uid>
+  
+    <sdoc-node-field data-field-label="statement">
+      <sdoc-autogen><div class="document">
+<p>The app shall let the user save an ordered list of exercises as a menu, and start a workout from a menu.</p>
+</div>
+</sdoc-autogen>
+    </sdoc-node-field>
+</sdoc-node-content>
+
+
+    </sdoc-node></div>
+            <div class="content_item" data-role="children">
+</div>
+          </section>
+          <section class="content_section">
+            <div class="content_item" data-role="parents">
+</div>
+            <div class="content_item" data-role="current">
+
+
+
+  <sdoc-node
+    node-style="card"
+    node-role="requirement"
+      node-type="SECTION"
+    data-testid="node-requirement"
+  >
+
+    
+    <sdoc-anchor
+  id="2-Rest-Timer"
+  data-anchor="2-Rest-Timer"
+  node-role="requirement"
+  
+  
+>
+  </sdoc-anchor>
+
+    
+    
+
+
+<sdoc-node-content
+  node-view="simple"
+  data-level="2"
+  data-testid="requirement-style-simple"
+>
+  
+  
+  
+  <sdoc-node-title
+    data-level="2"
+  >
+    <h2><sdoc-autogen>2.&nbsp;Rest Timer</sdoc-autogen></h2>
+  </sdoc-node-title>
+
+
+  
+  
+</sdoc-node-content>
+
+
+    </sdoc-node></div>
+            <div class="content_item" data-role="children">
+</div>
+          </section>
+          <section class="content_section">
+            <div class="content_item" data-role="parents">
+</div>
+            <div class="content_item" data-role="current">
+
+
+
+  <sdoc-node
+    node-style="card"
+    node-role="requirement"
+      node-type="REQUIREMENT"
+    data-testid="node-requirement"
+  >
+
+    
+    <sdoc-anchor
+  id="REQ-REST-001"
+  data-anchor="REQ-REST-001"
+  node-role="requirement"
+  data-uid="REQ-REST-001"
+  
+  
+>
+  
+  <div class="anchor_block" data-testid="anchor_hover_button">
+    
+      
+<div
+  class="anchor_button"
+  title="Click to copy"
+  data-testid="section-anchor-button"
+  data-copy-clipboard-target="button"
+  data-anchor-id="REQ-REST-001"
+>
+  <span class="anchor_base_icon" data-copy-clipboard-target="copyIcon">
+    <span class="svg_icon_not_hover_visible"><svg
+  class="svg_icon"
+  viewBox="0 0 16 16"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.5"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <circle cx="8" cy="3" r="1"></circle>
+  <line x1="8" y1="4" x2="8" y2="14.5"></line>
+  <path d="M5.5,6 C5.5,6 7,6 10.5,6 C10.5,6 5.5,6 5.5,6 Z"/>
+  <path d="M2,11 C3,10 3.5,9.5 3.5,9.5 C3.5,12 5,13 8,13 C11,13 12.5,12 12.5,9.5 C12.5,9.5 13,10 14,11"/>
+</svg></span>
+    <span class="svg_icon_hover_visible"><svg
+  class="svg_icon"
+  viewBox="0 0 16 16"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.5"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M8,2 L12,2 C13,2 14,3 14,4 L14,8 C14,9 13,10 12,10 L8,10 C7,10 6,9 6,8 L6,4 C6,3 7,2 8,2 Z"/>
+  <path d="M10,12 C10,13 9,14 8,14 L4,14 C3,14 2,13 2,12 L2,8 C2,7 3,6 4,6"/>
+</svg></span>
+  </span>
+  <div class="copy_to_clipboard-cover" data-copy-clipboard-target="cover"></div>
+  <span class="anchor_button_text">REQ-REST-001</span>
+</div>
+    </div></sdoc-anchor>
+
+    
+    
+
+
+<sdoc-node-content
+  node-view="simple"
+  data-level="2.1"
+    data-status='draft'
+  data-testid="requirement-style-simple"
+>
+  
+  
+  
+  <sdoc-node-title
+    data-level="2.1"
+  >
+    <sdoc-autogen>2.1.&nbsp;Start the rest timer after a set</sdoc-autogen>
+  </sdoc-node-title>
+
+
+  
+  <sdoc-node-uid><sdoc-autogen>REQ-REST-001</sdoc-autogen></sdoc-node-uid>
+  
+    <sdoc-node-field data-field-label="statement">
+      <sdoc-autogen><div class="document">
+<p>When the user marks a set as done, the app shall start a rest timer for the rest duration of that exercise. The rest duration shall default to 90 seconds.</p>
+</div>
+</sdoc-autogen>
+    </sdoc-node-field>
+</sdoc-node-content>
+
+
+    </sdoc-node></div>
+            <div class="content_item" data-role="children">
+</div>
+          </section>
+          <section class="content_section">
+            <div class="content_item" data-role="parents">
+</div>
+            <div class="content_item" data-role="current">
+
+
+
+  <sdoc-node
+    node-style="card"
+    node-role="requirement"
+      node-type="REQUIREMENT"
+    data-testid="node-requirement"
+  >
+
+    
+    <sdoc-anchor
+  id="REQ-REST-002"
+  data-anchor="REQ-REST-002"
+  node-role="requirement"
+  data-uid="REQ-REST-002"
+  
+  
+>
+  
+  <div class="anchor_block" data-testid="anchor_hover_button">
+    
+      
+<div
+  class="anchor_button"
+  title="Click to copy"
+  data-testid="section-anchor-button"
+  data-copy-clipboard-target="button"
+  data-anchor-id="REQ-REST-002"
+>
+  <span class="anchor_base_icon" data-copy-clipboard-target="copyIcon">
+    <span class="svg_icon_not_hover_visible"><svg
+  class="svg_icon"
+  viewBox="0 0 16 16"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.5"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <circle cx="8" cy="3" r="1"></circle>
+  <line x1="8" y1="4" x2="8" y2="14.5"></line>
+  <path d="M5.5,6 C5.5,6 7,6 10.5,6 C10.5,6 5.5,6 5.5,6 Z"/>
+  <path d="M2,11 C3,10 3.5,9.5 3.5,9.5 C3.5,12 5,13 8,13 C11,13 12.5,12 12.5,9.5 C12.5,9.5 13,10 14,11"/>
+</svg></span>
+    <span class="svg_icon_hover_visible"><svg
+  class="svg_icon"
+  viewBox="0 0 16 16"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.5"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M8,2 L12,2 C13,2 14,3 14,4 L14,8 C14,9 13,10 12,10 L8,10 C7,10 6,9 6,8 L6,4 C6,3 7,2 8,2 Z"/>
+  <path d="M10,12 C10,13 9,14 8,14 L4,14 C3,14 2,13 2,12 L2,8 C2,7 3,6 4,6"/>
+</svg></span>
+  </span>
+  <div class="copy_to_clipboard-cover" data-copy-clipboard-target="cover"></div>
+  <span class="anchor_button_text">REQ-REST-002</span>
+</div>
+    </div></sdoc-anchor>
+
+    
+    
+
+
+<sdoc-node-content
+  node-view="simple"
+  data-level="2.2"
+  data-testid="requirement-style-simple"
+>
+  
+  
+  
+  <sdoc-node-title
+    data-level="2.2"
+  >
+    <sdoc-autogen>2.2.&nbsp;Adjust the running rest timer</sdoc-autogen>
+  </sdoc-node-title>
+
+
+  
+  <sdoc-node-uid><sdoc-autogen>REQ-REST-002</sdoc-autogen></sdoc-node-uid>
+  
+    <sdoc-node-field data-field-label="statement">
+      <sdoc-autogen><div class="document">
+<p>While the rest timer runs, the app shall let the user add 15 seconds, remove 15 seconds, or skip the rest.</p>
+</div>
+</sdoc-autogen>
+    </sdoc-node-field>
+</sdoc-node-content>
+
+
+    </sdoc-node></div>
+            <div class="content_item" data-role="children">
+</div>
+          </section>
+          <section class="content_section">
+            <div class="content_item" data-role="parents">
+</div>
+            <div class="content_item" data-role="current">
+
+
+
+  <sdoc-node
+    node-style="card"
+    node-role="requirement"
+      node-type="REQUIREMENT"
+    data-testid="node-requirement"
+  >
+
+    
+    <sdoc-anchor
+  id="REQ-REST-003"
+  data-anchor="REQ-REST-003"
+  node-role="requirement"
+  data-uid="REQ-REST-003"
+  
+  
+>
+  
+  <div class="anchor_block" data-testid="anchor_hover_button">
+    
+      
+<div
+  class="anchor_button"
+  title="Click to copy"
+  data-testid="section-anchor-button"
+  data-copy-clipboard-target="button"
+  data-anchor-id="REQ-REST-003"
+>
+  <span class="anchor_base_icon" data-copy-clipboard-target="copyIcon">
+    <span class="svg_icon_not_hover_visible"><svg
+  class="svg_icon"
+  viewBox="0 0 16 16"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.5"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <circle cx="8" cy="3" r="1"></circle>
+  <line x1="8" y1="4" x2="8" y2="14.5"></line>
+  <path d="M5.5,6 C5.5,6 7,6 10.5,6 C10.5,6 5.5,6 5.5,6 Z"/>
+  <path d="M2,11 C3,10 3.5,9.5 3.5,9.5 C3.5,12 5,13 8,13 C11,13 12.5,12 12.5,9.5 C12.5,9.5 13,10 14,11"/>
+</svg></span>
+    <span class="svg_icon_hover_visible"><svg
+  class="svg_icon"
+  viewBox="0 0 16 16"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.5"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M8,2 L12,2 C13,2 14,3 14,4 L14,8 C14,9 13,10 12,10 L8,10 C7,10 6,9 6,8 L6,4 C6,3 7,2 8,2 Z"/>
+  <path d="M10,12 C10,13 9,14 8,14 L4,14 C3,14 2,13 2,12 L2,8 C2,7 3,6 4,6"/>
+</svg></span>
+  </span>
+  <div class="copy_to_clipboard-cover" data-copy-clipboard-target="cover"></div>
+  <span class="anchor_button_text">REQ-REST-003</span>
+</div>
+    </div></sdoc-anchor>
+
+    
+    
+
+
+<sdoc-node-content
+  node-view="simple"
+  data-level="2.3"
+  data-testid="requirement-style-simple"
+>
+  
+  
+  
+  <sdoc-node-title
+    data-level="2.3"
+  >
+    <sdoc-autogen>2.3.&nbsp;Notify when the rest ends</sdoc-autogen>
+  </sdoc-node-title>
+
+
+  
+  <sdoc-node-uid><sdoc-autogen>REQ-REST-003</sdoc-autogen></sdoc-node-uid>
+  
+    <sdoc-node-field data-field-label="statement">
+      <sdoc-autogen><div class="document">
+<p>When the rest timer ends, the app shall notify the user with a notification and a vibration, also while the app is in the background.</p>
+</div>
+</sdoc-autogen>
+    </sdoc-node-field>
+</sdoc-node-content>
+
+
+    </sdoc-node></div>
+            <div class="content_item" data-role="children">
+</div>
+          </section>
+          <section class="content_section">
+            <div class="content_item" data-role="parents">
+</div>
+            <div class="content_item" data-role="current">
+
+
+
+  <sdoc-node
+    node-style="card"
+    node-role="requirement"
+      node-type="REQUIREMENT"
+    data-testid="node-requirement"
+  >
+
+    
+    <sdoc-anchor
+  id="REQ-REST-004"
+  data-anchor="REQ-REST-004"
+  node-role="requirement"
+  data-uid="REQ-REST-004"
+  
+  
+>
+  
+  <div class="anchor_block" data-testid="anchor_hover_button">
+    
+      
+<div
+  class="anchor_button"
+  title="Click to copy"
+  data-testid="section-anchor-button"
+  data-copy-clipboard-target="button"
+  data-anchor-id="REQ-REST-004"
+>
+  <span class="anchor_base_icon" data-copy-clipboard-target="copyIcon">
+    <span class="svg_icon_not_hover_visible"><svg
+  class="svg_icon"
+  viewBox="0 0 16 16"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.5"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <circle cx="8" cy="3" r="1"></circle>
+  <line x1="8" y1="4" x2="8" y2="14.5"></line>
+  <path d="M5.5,6 C5.5,6 7,6 10.5,6 C10.5,6 5.5,6 5.5,6 Z"/>
+  <path d="M2,11 C3,10 3.5,9.5 3.5,9.5 C3.5,12 5,13 8,13 C11,13 12.5,12 12.5,9.5 C12.5,9.5 13,10 14,11"/>
+</svg></span>
+    <span class="svg_icon_hover_visible"><svg
+  class="svg_icon"
+  viewBox="0 0 16 16"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.5"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M8,2 L12,2 C13,2 14,3 14,4 L14,8 C14,9 13,10 12,10 L8,10 C7,10 6,9 6,8 L6,4 C6,3 7,2 8,2 Z"/>
+  <path d="M10,12 C10,13 9,14 8,14 L4,14 C3,14 2,13 2,12 L2,8 C2,7 3,6 4,6"/>
+</svg></span>
+  </span>
+  <div class="copy_to_clipboard-cover" data-copy-clipboard-target="cover"></div>
+  <span class="anchor_button_text">REQ-REST-004</span>
+</div>
+    </div></sdoc-anchor>
+
+    
+    
+
+
+<sdoc-node-content
+  node-view="simple"
+  data-level="2.4"
+  data-testid="requirement-style-simple"
+>
+  
+  
+  
+  <sdoc-node-title
+    data-level="2.4"
+  >
+    <sdoc-autogen>2.4.&nbsp;Show the rest on the Lock Screen</sdoc-autogen>
+  </sdoc-node-title>
+
+
+  
+  <sdoc-node-uid><sdoc-autogen>REQ-REST-004</sdoc-autogen></sdoc-node-uid>
+  
+    <sdoc-node-field data-field-label="statement">
+      <sdoc-autogen><div class="document">
+<p>While the rest timer runs, the app shall show the remaining time on the Lock Screen and in the Dynamic Island.</p>
+</div>
+</sdoc-autogen>
+    </sdoc-node-field>
+</sdoc-node-content>
+
+
+    </sdoc-node></div>
+            <div class="content_item" data-role="children">
+</div>
+          </section>
+          <section class="content_section">
+            <div class="content_item" data-role="parents">
+</div>
+            <div class="content_item" data-role="current">
+
+
+
+  <sdoc-node
+    node-style="card"
+    node-role="requirement"
+      node-type="REQUIREMENT"
+    data-testid="node-requirement"
+  >
+
+    
+    <sdoc-anchor
+  id="REQ-REST-005"
+  data-anchor="REQ-REST-005"
+  node-role="requirement"
+  data-uid="REQ-REST-005"
+  
+  
+>
+  
+  <div class="anchor_block" data-testid="anchor_hover_button">
+    
+      
+<div
+  class="anchor_button"
+  title="Click to copy"
+  data-testid="section-anchor-button"
+  data-copy-clipboard-target="button"
+  data-anchor-id="REQ-REST-005"
+>
+  <span class="anchor_base_icon" data-copy-clipboard-target="copyIcon">
+    <span class="svg_icon_not_hover_visible"><svg
+  class="svg_icon"
+  viewBox="0 0 16 16"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.5"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <circle cx="8" cy="3" r="1"></circle>
+  <line x1="8" y1="4" x2="8" y2="14.5"></line>
+  <path d="M5.5,6 C5.5,6 7,6 10.5,6 C10.5,6 5.5,6 5.5,6 Z"/>
+  <path d="M2,11 C3,10 3.5,9.5 3.5,9.5 C3.5,12 5,13 8,13 C11,13 12.5,12 12.5,9.5 C12.5,9.5 13,10 14,11"/>
+</svg></span>
+    <span class="svg_icon_hover_visible"><svg
+  class="svg_icon"
+  viewBox="0 0 16 16"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.5"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M8,2 L12,2 C13,2 14,3 14,4 L14,8 C14,9 13,10 12,10 L8,10 C7,10 6,9 6,8 L6,4 C6,3 7,2 8,2 Z"/>
+  <path d="M10,12 C10,13 9,14 8,14 L4,14 C3,14 2,13 2,12 L2,8 C2,7 3,6 4,6"/>
+</svg></span>
+  </span>
+  <div class="copy_to_clipboard-cover" data-copy-clipboard-target="cover"></div>
+  <span class="anchor_button_text">REQ-REST-005</span>
+</div>
+    </div></sdoc-anchor>
+
+    
+    
+
+
+<sdoc-node-content
+  node-view="simple"
+  data-level="2.5"
+  data-testid="requirement-style-simple"
+>
+  
+  
+  
+  <sdoc-node-title
+    data-level="2.5"
+  >
+    <sdoc-autogen>2.5.&nbsp;Show the workout duration</sdoc-autogen>
+  </sdoc-node-title>
+
+
+  
+  <sdoc-node-uid><sdoc-autogen>REQ-REST-005</sdoc-autogen></sdoc-node-uid>
+  
+    <sdoc-node-field data-field-label="statement">
+      <sdoc-autogen><div class="document">
+<p>During a workout, the app shall show the elapsed time of the workout and the estimated duration of the menu.</p>
+</div>
+</sdoc-autogen>
+    </sdoc-node-field>
+</sdoc-node-content>
+
+
+    </sdoc-node></div>
+            <div class="content_item" data-role="children">
+</div>
+          </section>
+          <section class="content_section">
+            <div class="content_item" data-role="parents">
+</div>
+            <div class="content_item" data-role="current">
+
+
+
+  <sdoc-node
+    node-style="card"
+    node-role="requirement"
+      node-type="SECTION"
+    data-testid="node-requirement"
+  >
+
+    
+    <sdoc-anchor
+  id="3-Cardio"
+  data-anchor="3-Cardio"
+  node-role="requirement"
+  
+  
+>
+  </sdoc-anchor>
+
+    
+    
+
+
+<sdoc-node-content
+  node-view="simple"
+  data-level="3"
+  data-testid="requirement-style-simple"
+>
+  
+  
+  
+  <sdoc-node-title
+    data-level="3"
+  >
+    <h2><sdoc-autogen>3.&nbsp;Cardio</sdoc-autogen></h2>
+  </sdoc-node-title>
+
+
+  
+  
+</sdoc-node-content>
+
+
+    </sdoc-node></div>
+            <div class="content_item" data-role="children">
+</div>
+          </section>
+          <section class="content_section">
+            <div class="content_item" data-role="parents">
+</div>
+            <div class="content_item" data-role="current">
+
+
+
+  <sdoc-node
+    node-style="card"
+    node-role="requirement"
+      node-type="REQUIREMENT"
+    data-testid="node-requirement"
+  >
+
+    
+    <sdoc-anchor
+  id="REQ-CARDIO-001"
+  data-anchor="REQ-CARDIO-001"
+  node-role="requirement"
+  data-uid="REQ-CARDIO-001"
+  
+  
+>
+  
+  <div class="anchor_block" data-testid="anchor_hover_button">
+    
+      
+<div
+  class="anchor_button"
+  title="Click to copy"
+  data-testid="section-anchor-button"
+  data-copy-clipboard-target="button"
+  data-anchor-id="REQ-CARDIO-001"
+>
+  <span class="anchor_base_icon" data-copy-clipboard-target="copyIcon">
+    <span class="svg_icon_not_hover_visible"><svg
+  class="svg_icon"
+  viewBox="0 0 16 16"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.5"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <circle cx="8" cy="3" r="1"></circle>
+  <line x1="8" y1="4" x2="8" y2="14.5"></line>
+  <path d="M5.5,6 C5.5,6 7,6 10.5,6 C10.5,6 5.5,6 5.5,6 Z"/>
+  <path d="M2,11 C3,10 3.5,9.5 3.5,9.5 C3.5,12 5,13 8,13 C11,13 12.5,12 12.5,9.5 C12.5,9.5 13,10 14,11"/>
+</svg></span>
+    <span class="svg_icon_hover_visible"><svg
+  class="svg_icon"
+  viewBox="0 0 16 16"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.5"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M8,2 L12,2 C13,2 14,3 14,4 L14,8 C14,9 13,10 12,10 L8,10 C7,10 6,9 6,8 L6,4 C6,3 7,2 8,2 Z"/>
+  <path d="M10,12 C10,13 9,14 8,14 L4,14 C3,14 2,13 2,12 L2,8 C2,7 3,6 4,6"/>
+</svg></span>
+  </span>
+  <div class="copy_to_clipboard-cover" data-copy-clipboard-target="cover"></div>
+  <span class="anchor_button_text">REQ-CARDIO-001</span>
+</div>
+    </div></sdoc-anchor>
+
+    
+    
+
+
+<sdoc-node-content
+  node-view="simple"
+  data-level="3.1"
+  data-testid="requirement-style-simple"
+>
+  
+  
+  
+  <sdoc-node-title
+    data-level="3.1"
+  >
+    <sdoc-autogen>3.1.&nbsp;Record cardio by type</sdoc-autogen>
+  </sdoc-node-title>
+
+
+  
+  <sdoc-node-uid><sdoc-autogen>REQ-CARDIO-001</sdoc-autogen></sdoc-node-uid>
+  
+    <sdoc-node-field data-field-label="statement">
+      <sdoc-autogen><div class="document">
+<p>The app shall let the user record cardio by type: treadmill, walking, running, and cycling.</p>
+</div>
+</sdoc-autogen>
+    </sdoc-node-field>
+</sdoc-node-content>
+
+
+    </sdoc-node></div>
+            <div class="content_item" data-role="children">
+</div>
+          </section>
+          <section class="content_section">
+            <div class="content_item" data-role="parents">
+</div>
+            <div class="content_item" data-role="current">
+
+
+
+  <sdoc-node
+    node-style="card"
+    node-role="requirement"
+      node-type="REQUIREMENT"
+    data-testid="node-requirement"
+  >
+
+    
+    <sdoc-anchor
+  id="REQ-CARDIO-002"
+  data-anchor="REQ-CARDIO-002"
+  node-role="requirement"
+  data-uid="REQ-CARDIO-002"
+  
+  
+>
+  
+  <div class="anchor_block" data-testid="anchor_hover_button">
+    
+      
+<div
+  class="anchor_button"
+  title="Click to copy"
+  data-testid="section-anchor-button"
+  data-copy-clipboard-target="button"
+  data-anchor-id="REQ-CARDIO-002"
+>
+  <span class="anchor_base_icon" data-copy-clipboard-target="copyIcon">
+    <span class="svg_icon_not_hover_visible"><svg
+  class="svg_icon"
+  viewBox="0 0 16 16"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.5"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <circle cx="8" cy="3" r="1"></circle>
+  <line x1="8" y1="4" x2="8" y2="14.5"></line>
+  <path d="M5.5,6 C5.5,6 7,6 10.5,6 C10.5,6 5.5,6 5.5,6 Z"/>
+  <path d="M2,11 C3,10 3.5,9.5 3.5,9.5 C3.5,12 5,13 8,13 C11,13 12.5,12 12.5,9.5 C12.5,9.5 13,10 14,11"/>
+</svg></span>
+    <span class="svg_icon_hover_visible"><svg
+  class="svg_icon"
+  viewBox="0 0 16 16"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.5"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M8,2 L12,2 C13,2 14,3 14,4 L14,8 C14,9 13,10 12,10 L8,10 C7,10 6,9 6,8 L6,4 C6,3 7,2 8,2 Z"/>
+  <path d="M10,12 C10,13 9,14 8,14 L4,14 C3,14 2,13 2,12 L2,8 C2,7 3,6 4,6"/>
+</svg></span>
+  </span>
+  <div class="copy_to_clipboard-cover" data-copy-clipboard-target="cover"></div>
+  <span class="anchor_button_text">REQ-CARDIO-002</span>
+</div>
+    </div></sdoc-anchor>
+
+    
+    
+
+
+<sdoc-node-content
+  node-view="simple"
+  data-level="3.2"
+  data-testid="requirement-style-simple"
+>
+  
+  
+  
+  <sdoc-node-title
+    data-level="3.2"
+  >
+    <sdoc-autogen>3.2.&nbsp;Record segments</sdoc-autogen>
+  </sdoc-node-title>
+
+
+  
+  <sdoc-node-uid><sdoc-autogen>REQ-CARDIO-002</sdoc-autogen></sdoc-node-uid>
+  
+    <sdoc-node-field data-field-label="statement">
+      <sdoc-autogen><div class="document">
+<p>The app shall let the user record each segment of a cardio session with its speed, incline, and duration. The app shall compute and show the distance from the speed and the duration.</p>
+</div>
+</sdoc-autogen>
+    </sdoc-node-field>
+</sdoc-node-content>
+
+
+    </sdoc-node></div>
+            <div class="content_item" data-role="children">
+</div>
+          </section>
+          <section class="content_section">
+            <div class="content_item" data-role="parents">
+</div>
+            <div class="content_item" data-role="current">
+
+
+
+  <sdoc-node
+    node-style="card"
+    node-role="requirement"
+      node-type="REQUIREMENT"
+    data-testid="node-requirement"
+  >
+
+    
+    <sdoc-anchor
+  id="REQ-CARDIO-003"
+  data-anchor="REQ-CARDIO-003"
+  node-role="requirement"
+  data-uid="REQ-CARDIO-003"
+  
+  
+>
+  
+  <div class="anchor_block" data-testid="anchor_hover_button">
+    
+      
+<div
+  class="anchor_button"
+  title="Click to copy"
+  data-testid="section-anchor-button"
+  data-copy-clipboard-target="button"
+  data-anchor-id="REQ-CARDIO-003"
+>
+  <span class="anchor_base_icon" data-copy-clipboard-target="copyIcon">
+    <span class="svg_icon_not_hover_visible"><svg
+  class="svg_icon"
+  viewBox="0 0 16 16"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.5"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <circle cx="8" cy="3" r="1"></circle>
+  <line x1="8" y1="4" x2="8" y2="14.5"></line>
+  <path d="M5.5,6 C5.5,6 7,6 10.5,6 C10.5,6 5.5,6 5.5,6 Z"/>
+  <path d="M2,11 C3,10 3.5,9.5 3.5,9.5 C3.5,12 5,13 8,13 C11,13 12.5,12 12.5,9.5 C12.5,9.5 13,10 14,11"/>
+</svg></span>
+    <span class="svg_icon_hover_visible"><svg
+  class="svg_icon"
+  viewBox="0 0 16 16"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.5"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M8,2 L12,2 C13,2 14,3 14,4 L14,8 C14,9 13,10 12,10 L8,10 C7,10 6,9 6,8 L6,4 C6,3 7,2 8,2 Z"/>
+  <path d="M10,12 C10,13 9,14 8,14 L4,14 C3,14 2,13 2,12 L2,8 C2,7 3,6 4,6"/>
+</svg></span>
+  </span>
+  <div class="copy_to_clipboard-cover" data-copy-clipboard-target="cover"></div>
+  <span class="anchor_button_text">REQ-CARDIO-003</span>
+</div>
+    </div></sdoc-anchor>
+
+    
+    
+
+
+<sdoc-node-content
+  node-view="simple"
+  data-level="3.3"
+  data-testid="requirement-style-simple"
+>
+  
+  
+  
+  <sdoc-node-title
+    data-level="3.3"
+  >
+    <sdoc-autogen>3.3.&nbsp;Estimate cardio energy</sdoc-autogen>
+  </sdoc-node-title>
+
+
+  
+  <sdoc-node-uid><sdoc-autogen>REQ-CARDIO-003</sdoc-autogen></sdoc-node-uid>
+  
+    <sdoc-node-field data-field-label="statement">
+      <sdoc-autogen><div class="document">
+<p>The app shall estimate the active energy of a cardio session from the speed, the incline, the duration, and the body weight. The user shall be able to override the estimate with a value from Apple Health or the machine.</p>
+</div>
+</sdoc-autogen>
+    </sdoc-node-field>
+</sdoc-node-content>
+
+
+    </sdoc-node></div>
+            <div class="content_item" data-role="children">
+</div>
+          </section>
+          <section class="content_section">
+            <div class="content_item" data-role="parents">
+</div>
+            <div class="content_item" data-role="current">
+
+
+
+  <sdoc-node
+    node-style="card"
+    node-role="requirement"
+      node-type="SECTION"
+    data-testid="node-requirement"
+  >
+
+    
+    <sdoc-anchor
+  id="4-Meals"
+  data-anchor="4-Meals"
+  node-role="requirement"
+  
+  
+>
+  </sdoc-anchor>
+
+    
+    
+
+
+<sdoc-node-content
+  node-view="simple"
+  data-level="4"
+  data-testid="requirement-style-simple"
+>
+  
+  
+  
+  <sdoc-node-title
+    data-level="4"
+  >
+    <h2><sdoc-autogen>4.&nbsp;Meals</sdoc-autogen></h2>
+  </sdoc-node-title>
+
+
+  
+  
+</sdoc-node-content>
+
+
+    </sdoc-node></div>
+            <div class="content_item" data-role="children">
+</div>
+          </section>
+          <section class="content_section">
+            <div class="content_item" data-role="parents">
+</div>
+            <div class="content_item" data-role="current">
+
+
+
+  <sdoc-node
+    node-style="card"
+    node-role="requirement"
+      node-type="REQUIREMENT"
+    data-testid="node-requirement"
+  >
+
+    
+    <sdoc-anchor
+  id="REQ-MEAL-001"
+  data-anchor="REQ-MEAL-001"
+  node-role="requirement"
+  data-uid="REQ-MEAL-001"
+  
+  
+>
+  
+  <div class="anchor_block" data-testid="anchor_hover_button">
+    
+      
+<div
+  class="anchor_button"
+  title="Click to copy"
+  data-testid="section-anchor-button"
+  data-copy-clipboard-target="button"
+  data-anchor-id="REQ-MEAL-001"
+>
+  <span class="anchor_base_icon" data-copy-clipboard-target="copyIcon">
+    <span class="svg_icon_not_hover_visible"><svg
+  class="svg_icon"
+  viewBox="0 0 16 16"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.5"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <circle cx="8" cy="3" r="1"></circle>
+  <line x1="8" y1="4" x2="8" y2="14.5"></line>
+  <path d="M5.5,6 C5.5,6 7,6 10.5,6 C10.5,6 5.5,6 5.5,6 Z"/>
+  <path d="M2,11 C3,10 3.5,9.5 3.5,9.5 C3.5,12 5,13 8,13 C11,13 12.5,12 12.5,9.5 C12.5,9.5 13,10 14,11"/>
+</svg></span>
+    <span class="svg_icon_hover_visible"><svg
+  class="svg_icon"
+  viewBox="0 0 16 16"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.5"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M8,2 L12,2 C13,2 14,3 14,4 L14,8 C14,9 13,10 12,10 L8,10 C7,10 6,9 6,8 L6,4 C6,3 7,2 8,2 Z"/>
+  <path d="M10,12 C10,13 9,14 8,14 L4,14 C3,14 2,13 2,12 L2,8 C2,7 3,6 4,6"/>
+</svg></span>
+  </span>
+  <div class="copy_to_clipboard-cover" data-copy-clipboard-target="cover"></div>
+  <span class="anchor_button_text">REQ-MEAL-001</span>
+</div>
+    </div></sdoc-anchor>
+
+    
+    
+
+
+<sdoc-node-content
+  node-view="simple"
+  data-level="4.1"
+  data-testid="requirement-style-simple"
+>
+  
+  
+  
+  <sdoc-node-title
+    data-level="4.1"
+  >
+    <sdoc-autogen>4.1.&nbsp;Estimate a meal from a photo</sdoc-autogen>
+  </sdoc-node-title>
+
+
+  
+  <sdoc-node-uid><sdoc-autogen>REQ-MEAL-001</sdoc-autogen></sdoc-node-uid>
+  
+    <sdoc-node-field data-field-label="statement">
+      <sdoc-autogen><div class="document">
+<p>When the user takes a photo of a meal, the app shall estimate the name, the energy in kilocalories, and the protein, fat, and carbohydrate in grams of each dish with AI.</p>
+</div>
+</sdoc-autogen>
+    </sdoc-node-field>
+</sdoc-node-content>
+
+
+    </sdoc-node></div>
+            <div class="content_item" data-role="children">
+</div>
+          </section>
+          <section class="content_section">
+            <div class="content_item" data-role="parents">
+</div>
+            <div class="content_item" data-role="current">
+
+
+
+  <sdoc-node
+    node-style="card"
+    node-role="requirement"
+      node-type="REQUIREMENT"
+    data-testid="node-requirement"
+  >
+
+    
+    <sdoc-anchor
+  id="REQ-MEAL-002"
+  data-anchor="REQ-MEAL-002"
+  node-role="requirement"
+  data-uid="REQ-MEAL-002"
+  
+  
+>
+  
+  <div class="anchor_block" data-testid="anchor_hover_button">
+    
+      
+<div
+  class="anchor_button"
+  title="Click to copy"
+  data-testid="section-anchor-button"
+  data-copy-clipboard-target="button"
+  data-anchor-id="REQ-MEAL-002"
+>
+  <span class="anchor_base_icon" data-copy-clipboard-target="copyIcon">
+    <span class="svg_icon_not_hover_visible"><svg
+  class="svg_icon"
+  viewBox="0 0 16 16"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.5"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <circle cx="8" cy="3" r="1"></circle>
+  <line x1="8" y1="4" x2="8" y2="14.5"></line>
+  <path d="M5.5,6 C5.5,6 7,6 10.5,6 C10.5,6 5.5,6 5.5,6 Z"/>
+  <path d="M2,11 C3,10 3.5,9.5 3.5,9.5 C3.5,12 5,13 8,13 C11,13 12.5,12 12.5,9.5 C12.5,9.5 13,10 14,11"/>
+</svg></span>
+    <span class="svg_icon_hover_visible"><svg
+  class="svg_icon"
+  viewBox="0 0 16 16"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.5"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M8,2 L12,2 C13,2 14,3 14,4 L14,8 C14,9 13,10 12,10 L8,10 C7,10 6,9 6,8 L6,4 C6,3 7,2 8,2 Z"/>
+  <path d="M10,12 C10,13 9,14 8,14 L4,14 C3,14 2,13 2,12 L2,8 C2,7 3,6 4,6"/>
+</svg></span>
+  </span>
+  <div class="copy_to_clipboard-cover" data-copy-clipboard-target="cover"></div>
+  <span class="anchor_button_text">REQ-MEAL-002</span>
+</div>
+    </div></sdoc-anchor>
+
+    
+    
+
+
+<sdoc-node-content
+  node-view="simple"
+  data-level="4.2"
+  data-testid="requirement-style-simple"
+>
+  
+  
+  
+  <sdoc-node-title
+    data-level="4.2"
+  >
+    <sdoc-autogen>4.2.&nbsp;Edit the estimate</sdoc-autogen>
+  </sdoc-node-title>
+
+
+  
+  <sdoc-node-uid><sdoc-autogen>REQ-MEAL-002</sdoc-autogen></sdoc-node-uid>
+  
+    <sdoc-node-field data-field-label="statement">
+      <sdoc-autogen><div class="document">
+<p>Before the app saves a meal, the app shall let the user edit the estimated values.</p>
+</div>
+</sdoc-autogen>
+    </sdoc-node-field>
+</sdoc-node-content>
+
+
+    </sdoc-node></div>
+            <div class="content_item" data-role="children">
+</div>
+          </section>
+          <section class="content_section">
+            <div class="content_item" data-role="parents">
+</div>
+            <div class="content_item" data-role="current">
+
+
+
+  <sdoc-node
+    node-style="card"
+    node-role="requirement"
+      node-type="REQUIREMENT"
+    data-testid="node-requirement"
+  >
+
+    
+    <sdoc-anchor
+  id="REQ-MEAL-003"
+  data-anchor="REQ-MEAL-003"
+  node-role="requirement"
+  data-uid="REQ-MEAL-003"
+  
+  
+>
+  
+  <div class="anchor_block" data-testid="anchor_hover_button">
+    
+      
+<div
+  class="anchor_button"
+  title="Click to copy"
+  data-testid="section-anchor-button"
+  data-copy-clipboard-target="button"
+  data-anchor-id="REQ-MEAL-003"
+>
+  <span class="anchor_base_icon" data-copy-clipboard-target="copyIcon">
+    <span class="svg_icon_not_hover_visible"><svg
+  class="svg_icon"
+  viewBox="0 0 16 16"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.5"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <circle cx="8" cy="3" r="1"></circle>
+  <line x1="8" y1="4" x2="8" y2="14.5"></line>
+  <path d="M5.5,6 C5.5,6 7,6 10.5,6 C10.5,6 5.5,6 5.5,6 Z"/>
+  <path d="M2,11 C3,10 3.5,9.5 3.5,9.5 C3.5,12 5,13 8,13 C11,13 12.5,12 12.5,9.5 C12.5,9.5 13,10 14,11"/>
+</svg></span>
+    <span class="svg_icon_hover_visible"><svg
+  class="svg_icon"
+  viewBox="0 0 16 16"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.5"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M8,2 L12,2 C13,2 14,3 14,4 L14,8 C14,9 13,10 12,10 L8,10 C7,10 6,9 6,8 L6,4 C6,3 7,2 8,2 Z"/>
+  <path d="M10,12 C10,13 9,14 8,14 L4,14 C3,14 2,13 2,12 L2,8 C2,7 3,6 4,6"/>
+</svg></span>
+  </span>
+  <div class="copy_to_clipboard-cover" data-copy-clipboard-target="cover"></div>
+  <span class="anchor_button_text">REQ-MEAL-003</span>
+</div>
+    </div></sdoc-anchor>
+
+    
+    
+
+
+<sdoc-node-content
+  node-view="simple"
+  data-level="4.3"
+  data-testid="requirement-style-simple"
+>
+  
+  
+  
+  <sdoc-node-title
+    data-level="4.3"
+  >
+    <sdoc-autogen>4.3.&nbsp;Record a favorite meal</sdoc-autogen>
+  </sdoc-node-title>
+
+
+  
+  <sdoc-node-uid><sdoc-autogen>REQ-MEAL-003</sdoc-autogen></sdoc-node-uid>
+  
+    <sdoc-node-field data-field-label="statement">
+      <sdoc-autogen><div class="document">
+<p>The app shall let the user save a meal as a favorite, and record a favorite with a single tap.</p>
+</div>
+</sdoc-autogen>
+    </sdoc-node-field>
+</sdoc-node-content>
+
+
+    </sdoc-node></div>
+            <div class="content_item" data-role="children">
+</div>
+          </section>
+          <section class="content_section">
+            <div class="content_item" data-role="parents">
+</div>
+            <div class="content_item" data-role="current">
+
+
+
+  <sdoc-node
+    node-style="card"
+    node-role="requirement"
+      node-type="REQUIREMENT"
+    data-testid="node-requirement"
+  >
+
+    
+    <sdoc-anchor
+  id="REQ-MEAL-004"
+  data-anchor="REQ-MEAL-004"
+  node-role="requirement"
+  data-uid="REQ-MEAL-004"
+  
+  
+>
+  
+  <div class="anchor_block" data-testid="anchor_hover_button">
+    
+      
+<div
+  class="anchor_button"
+  title="Click to copy"
+  data-testid="section-anchor-button"
+  data-copy-clipboard-target="button"
+  data-anchor-id="REQ-MEAL-004"
+>
+  <span class="anchor_base_icon" data-copy-clipboard-target="copyIcon">
+    <span class="svg_icon_not_hover_visible"><svg
+  class="svg_icon"
+  viewBox="0 0 16 16"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.5"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <circle cx="8" cy="3" r="1"></circle>
+  <line x1="8" y1="4" x2="8" y2="14.5"></line>
+  <path d="M5.5,6 C5.5,6 7,6 10.5,6 C10.5,6 5.5,6 5.5,6 Z"/>
+  <path d="M2,11 C3,10 3.5,9.5 3.5,9.5 C3.5,12 5,13 8,13 C11,13 12.5,12 12.5,9.5 C12.5,9.5 13,10 14,11"/>
+</svg></span>
+    <span class="svg_icon_hover_visible"><svg
+  class="svg_icon"
+  viewBox="0 0 16 16"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.5"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M8,2 L12,2 C13,2 14,3 14,4 L14,8 C14,9 13,10 12,10 L8,10 C7,10 6,9 6,8 L6,4 C6,3 7,2 8,2 Z"/>
+  <path d="M10,12 C10,13 9,14 8,14 L4,14 C3,14 2,13 2,12 L2,8 C2,7 3,6 4,6"/>
+</svg></span>
+  </span>
+  <div class="copy_to_clipboard-cover" data-copy-clipboard-target="cover"></div>
+  <span class="anchor_button_text">REQ-MEAL-004</span>
+</div>
+    </div></sdoc-anchor>
+
+    
+    
+
+
+<sdoc-node-content
+  node-view="simple"
+  data-level="4.4"
+  data-testid="requirement-style-simple"
+>
+  
+  
+  
+  <sdoc-node-title
+    data-level="4.4"
+  >
+    <sdoc-autogen>4.4.&nbsp;Record a meal by text</sdoc-autogen>
+  </sdoc-node-title>
+
+
+  
+  <sdoc-node-uid><sdoc-autogen>REQ-MEAL-004</sdoc-autogen></sdoc-node-uid>
+  
+    <sdoc-node-field data-field-label="statement">
+      <sdoc-autogen><div class="document">
+<p>The app shall let the user record a meal by text without a photo.</p>
+</div>
+</sdoc-autogen>
+    </sdoc-node-field>
+</sdoc-node-content>
+
+
+    </sdoc-node></div>
+            <div class="content_item" data-role="children">
+</div>
+          </section>
+          <section class="content_section">
+            <div class="content_item" data-role="parents">
+</div>
+            <div class="content_item" data-role="current">
+
+
+
+  <sdoc-node
+    node-style="card"
+    node-role="requirement"
+      node-type="REQUIREMENT"
+    data-testid="node-requirement"
+  >
+
+    
+    <sdoc-anchor
+  id="REQ-MEAL-005"
+  data-anchor="REQ-MEAL-005"
+  node-role="requirement"
+  data-uid="REQ-MEAL-005"
+  
+  
+>
+  
+  <div class="anchor_block" data-testid="anchor_hover_button">
+    
+      
+<div
+  class="anchor_button"
+  title="Click to copy"
+  data-testid="section-anchor-button"
+  data-copy-clipboard-target="button"
+  data-anchor-id="REQ-MEAL-005"
+>
+  <span class="anchor_base_icon" data-copy-clipboard-target="copyIcon">
+    <span class="svg_icon_not_hover_visible"><svg
+  class="svg_icon"
+  viewBox="0 0 16 16"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.5"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <circle cx="8" cy="3" r="1"></circle>
+  <line x1="8" y1="4" x2="8" y2="14.5"></line>
+  <path d="M5.5,6 C5.5,6 7,6 10.5,6 C10.5,6 5.5,6 5.5,6 Z"/>
+  <path d="M2,11 C3,10 3.5,9.5 3.5,9.5 C3.5,12 5,13 8,13 C11,13 12.5,12 12.5,9.5 C12.5,9.5 13,10 14,11"/>
+</svg></span>
+    <span class="svg_icon_hover_visible"><svg
+  class="svg_icon"
+  viewBox="0 0 16 16"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.5"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M8,2 L12,2 C13,2 14,3 14,4 L14,8 C14,9 13,10 12,10 L8,10 C7,10 6,9 6,8 L6,4 C6,3 7,2 8,2 Z"/>
+  <path d="M10,12 C10,13 9,14 8,14 L4,14 C3,14 2,13 2,12 L2,8 C2,7 3,6 4,6"/>
+</svg></span>
+  </span>
+  <div class="copy_to_clipboard-cover" data-copy-clipboard-target="cover"></div>
+  <span class="anchor_button_text">REQ-MEAL-005</span>
+</div>
+    </div></sdoc-anchor>
+
+    
+    
+
+
+<sdoc-node-content
+  node-view="simple"
+  data-level="4.5"
+  data-testid="requirement-style-simple"
+>
+  
+  
+  
+  <sdoc-node-title
+    data-level="4.5"
+  >
+    <sdoc-autogen>4.5.&nbsp;Keep the meal photo</sdoc-autogen>
+  </sdoc-node-title>
+
+
+  
+  <sdoc-node-uid><sdoc-autogen>REQ-MEAL-005</sdoc-autogen></sdoc-node-uid>
+  
+    <sdoc-node-field data-field-label="statement">
+      <sdoc-autogen><div class="document">
+<p>The app shall store the photo of a meal at a reduced size with the meal record, and sync the photo through iCloud.</p>
+</div>
+</sdoc-autogen>
+    </sdoc-node-field>
+</sdoc-node-content>
+
+
+    </sdoc-node></div>
+            <div class="content_item" data-role="children">
+</div>
+          </section>
+          <section class="content_section">
+            <div class="content_item" data-role="parents">
+</div>
+            <div class="content_item" data-role="current">
+
+
+
+  <sdoc-node
+    node-style="card"
+    node-role="requirement"
+      node-type="SECTION"
+    data-testid="node-requirement"
+  >
+
+    
+    <sdoc-anchor
+  id="5-AI-Coach"
+  data-anchor="5-AI-Coach"
+  node-role="requirement"
+  
+  
+>
+  </sdoc-anchor>
+
+    
+    
+
+
+<sdoc-node-content
+  node-view="simple"
+  data-level="5"
+  data-testid="requirement-style-simple"
+>
+  
+  
+  
+  <sdoc-node-title
+    data-level="5"
+  >
+    <h2><sdoc-autogen>5.&nbsp;AI Coach</sdoc-autogen></h2>
+  </sdoc-node-title>
+
+
+  
+  
+</sdoc-node-content>
+
+
+    </sdoc-node></div>
+            <div class="content_item" data-role="children">
+</div>
+          </section>
+          <section class="content_section">
+            <div class="content_item" data-role="parents">
+</div>
+            <div class="content_item" data-role="current">
+
+
+
+  <sdoc-node
+    node-style="card"
+    node-role="requirement"
+      node-type="REQUIREMENT"
+    data-testid="node-requirement"
+  >
+
+    
+    <sdoc-anchor
+  id="REQ-COACH-001"
+  data-anchor="REQ-COACH-001"
+  node-role="requirement"
+  data-uid="REQ-COACH-001"
+  
+  
+>
+  
+  <div class="anchor_block" data-testid="anchor_hover_button">
+    
+      
+<div
+  class="anchor_button"
+  title="Click to copy"
+  data-testid="section-anchor-button"
+  data-copy-clipboard-target="button"
+  data-anchor-id="REQ-COACH-001"
+>
+  <span class="anchor_base_icon" data-copy-clipboard-target="copyIcon">
+    <span class="svg_icon_not_hover_visible"><svg
+  class="svg_icon"
+  viewBox="0 0 16 16"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.5"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <circle cx="8" cy="3" r="1"></circle>
+  <line x1="8" y1="4" x2="8" y2="14.5"></line>
+  <path d="M5.5,6 C5.5,6 7,6 10.5,6 C10.5,6 5.5,6 5.5,6 Z"/>
+  <path d="M2,11 C3,10 3.5,9.5 3.5,9.5 C3.5,12 5,13 8,13 C11,13 12.5,12 12.5,9.5 C12.5,9.5 13,10 14,11"/>
+</svg></span>
+    <span class="svg_icon_hover_visible"><svg
+  class="svg_icon"
+  viewBox="0 0 16 16"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.5"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M8,2 L12,2 C13,2 14,3 14,4 L14,8 C14,9 13,10 12,10 L8,10 C7,10 6,9 6,8 L6,4 C6,3 7,2 8,2 Z"/>
+  <path d="M10,12 C10,13 9,14 8,14 L4,14 C3,14 2,13 2,12 L2,8 C2,7 3,6 4,6"/>
+</svg></span>
+  </span>
+  <div class="copy_to_clipboard-cover" data-copy-clipboard-target="cover"></div>
+  <span class="anchor_button_text">REQ-COACH-001</span>
+</div>
+    </div></sdoc-anchor>
+
+    
+    
+
+
+<sdoc-node-content
+  node-view="simple"
+  data-level="5.1"
+    data-status='draft'
+  data-testid="requirement-style-simple"
+>
+  
+  
+  
+  <sdoc-node-title
+    data-level="5.1"
+  >
+    <sdoc-autogen>5.1.&nbsp;Propose a menu</sdoc-autogen>
+  </sdoc-node-title>
+
+
+  
+  <sdoc-node-uid><sdoc-autogen>REQ-COACH-001</sdoc-autogen></sdoc-node-uid>
+  
+    <sdoc-node-field data-field-label="statement">
+      <sdoc-autogen><div class="document">
+<p>When the user asks for a menu, the app shall send the workout history, the body weight trend, and the available time to the AI, and show the proposed menu.</p>
+</div>
+</sdoc-autogen>
+    </sdoc-node-field>
+</sdoc-node-content>
+
+
+    </sdoc-node></div>
+            <div class="content_item" data-role="children">
+</div>
+          </section>
+          <section class="content_section">
+            <div class="content_item" data-role="parents">
+</div>
+            <div class="content_item" data-role="current">
+
+
+
+  <sdoc-node
+    node-style="card"
+    node-role="requirement"
+      node-type="REQUIREMENT"
+    data-testid="node-requirement"
+  >
+
+    
+    <sdoc-anchor
+  id="REQ-COACH-002"
+  data-anchor="REQ-COACH-002"
+  node-role="requirement"
+  data-uid="REQ-COACH-002"
+  
+  
+>
+  
+  <div class="anchor_block" data-testid="anchor_hover_button">
+    
+      
+<div
+  class="anchor_button"
+  title="Click to copy"
+  data-testid="section-anchor-button"
+  data-copy-clipboard-target="button"
+  data-anchor-id="REQ-COACH-002"
+>
+  <span class="anchor_base_icon" data-copy-clipboard-target="copyIcon">
+    <span class="svg_icon_not_hover_visible"><svg
+  class="svg_icon"
+  viewBox="0 0 16 16"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.5"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <circle cx="8" cy="3" r="1"></circle>
+  <line x1="8" y1="4" x2="8" y2="14.5"></line>
+  <path d="M5.5,6 C5.5,6 7,6 10.5,6 C10.5,6 5.5,6 5.5,6 Z"/>
+  <path d="M2,11 C3,10 3.5,9.5 3.5,9.5 C3.5,12 5,13 8,13 C11,13 12.5,12 12.5,9.5 C12.5,9.5 13,10 14,11"/>
+</svg></span>
+    <span class="svg_icon_hover_visible"><svg
+  class="svg_icon"
+  viewBox="0 0 16 16"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.5"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M8,2 L12,2 C13,2 14,3 14,4 L14,8 C14,9 13,10 12,10 L8,10 C7,10 6,9 6,8 L6,4 C6,3 7,2 8,2 Z"/>
+  <path d="M10,12 C10,13 9,14 8,14 L4,14 C3,14 2,13 2,12 L2,8 C2,7 3,6 4,6"/>
+</svg></span>
+  </span>
+  <div class="copy_to_clipboard-cover" data-copy-clipboard-target="cover"></div>
+  <span class="anchor_button_text">REQ-COACH-002</span>
+</div>
+    </div></sdoc-anchor>
+
+    
+    
+
+
+<sdoc-node-content
+  node-view="simple"
+  data-level="5.2"
+  data-testid="requirement-style-simple"
+>
+  
+  
+  
+  <sdoc-node-title
+    data-level="5.2"
+  >
+    <sdoc-autogen>5.2.&nbsp;Save a proposed menu</sdoc-autogen>
+  </sdoc-node-title>
+
+
+  
+  <sdoc-node-uid><sdoc-autogen>REQ-COACH-002</sdoc-autogen></sdoc-node-uid>
+  
+    <sdoc-node-field data-field-label="statement">
+      <sdoc-autogen><div class="document">
+<p>The proposed menu shall include the weight and the repetitions of each exercise, and the app shall let the user save the proposal as a menu.</p>
+</div>
+</sdoc-autogen>
+    </sdoc-node-field>
+</sdoc-node-content>
+
+
+    </sdoc-node></div>
+            <div class="content_item" data-role="children">
+</div>
+          </section>
+          <section class="content_section">
+            <div class="content_item" data-role="parents">
+</div>
+            <div class="content_item" data-role="current">
+
+
+
+  <sdoc-node
+    node-style="card"
+    node-role="requirement"
+      node-type="REQUIREMENT"
+    data-testid="node-requirement"
+  >
+
+    
+    <sdoc-anchor
+  id="REQ-COACH-003"
+  data-anchor="REQ-COACH-003"
+  node-role="requirement"
+  data-uid="REQ-COACH-003"
+  
+  
+>
+  
+  <div class="anchor_block" data-testid="anchor_hover_button">
+    
+      
+<div
+  class="anchor_button"
+  title="Click to copy"
+  data-testid="section-anchor-button"
+  data-copy-clipboard-target="button"
+  data-anchor-id="REQ-COACH-003"
+>
+  <span class="anchor_base_icon" data-copy-clipboard-target="copyIcon">
+    <span class="svg_icon_not_hover_visible"><svg
+  class="svg_icon"
+  viewBox="0 0 16 16"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.5"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <circle cx="8" cy="3" r="1"></circle>
+  <line x1="8" y1="4" x2="8" y2="14.5"></line>
+  <path d="M5.5,6 C5.5,6 7,6 10.5,6 C10.5,6 5.5,6 5.5,6 Z"/>
+  <path d="M2,11 C3,10 3.5,9.5 3.5,9.5 C3.5,12 5,13 8,13 C11,13 12.5,12 12.5,9.5 C12.5,9.5 13,10 14,11"/>
+</svg></span>
+    <span class="svg_icon_hover_visible"><svg
+  class="svg_icon"
+  viewBox="0 0 16 16"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.5"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M8,2 L12,2 C13,2 14,3 14,4 L14,8 C14,9 13,10 12,10 L8,10 C7,10 6,9 6,8 L6,4 C6,3 7,2 8,2 Z"/>
+  <path d="M10,12 C10,13 9,14 8,14 L4,14 C3,14 2,13 2,12 L2,8 C2,7 3,6 4,6"/>
+</svg></span>
+  </span>
+  <div class="copy_to_clipboard-cover" data-copy-clipboard-target="cover"></div>
+  <span class="anchor_button_text">REQ-COACH-003</span>
+</div>
+    </div></sdoc-anchor>
+
+    
+    
+
+
+<sdoc-node-content
+  node-view="simple"
+  data-level="5.3"
+  data-testid="requirement-style-simple"
+>
+  
+  
+  
+  <sdoc-node-title
+    data-level="5.3"
+  >
+    <sdoc-autogen>5.3.&nbsp;Discuss a menu</sdoc-autogen>
+  </sdoc-node-title>
+
+
+  
+  <sdoc-node-uid><sdoc-autogen>REQ-COACH-003</sdoc-autogen></sdoc-node-uid>
+  
+    <sdoc-node-field data-field-label="statement">
+      <sdoc-autogen><div class="document">
+<p>The app shall let the user discuss and revise a menu with the AI in a chat.</p>
+</div>
+</sdoc-autogen>
+    </sdoc-node-field>
+</sdoc-node-content>
+
+
+    </sdoc-node></div>
+            <div class="content_item" data-role="children">
+</div>
+          </section>
+          <section class="content_section">
+            <div class="content_item" data-role="parents">
+</div>
+            <div class="content_item" data-role="current">
+
+
+
+  <sdoc-node
+    node-style="card"
+    node-role="requirement"
+      node-type="SECTION"
+    data-testid="node-requirement"
+  >
+
+    
+    <sdoc-anchor
+  id="6-Today"
+  data-anchor="6-Today"
+  node-role="requirement"
+  
+  
+>
+  </sdoc-anchor>
+
+    
+    
+
+
+<sdoc-node-content
+  node-view="simple"
+  data-level="6"
+  data-testid="requirement-style-simple"
+>
+  
+  
+  
+  <sdoc-node-title
+    data-level="6"
+  >
+    <h2><sdoc-autogen>6.&nbsp;Today</sdoc-autogen></h2>
+  </sdoc-node-title>
+
+
+  
+  
+</sdoc-node-content>
+
+
+    </sdoc-node></div>
+            <div class="content_item" data-role="children">
+</div>
+          </section>
+          <section class="content_section">
+            <div class="content_item" data-role="parents">
+</div>
+            <div class="content_item" data-role="current">
+
+
+
+  <sdoc-node
+    node-style="card"
+    node-role="requirement"
+      node-type="REQUIREMENT"
+    data-testid="node-requirement"
+  >
+
+    
+    <sdoc-anchor
+  id="REQ-TODAY-001"
+  data-anchor="REQ-TODAY-001"
+  node-role="requirement"
+  data-uid="REQ-TODAY-001"
+  
+  
+>
+  
+  <div class="anchor_block" data-testid="anchor_hover_button">
+    
+      
+<div
+  class="anchor_button"
+  title="Click to copy"
+  data-testid="section-anchor-button"
+  data-copy-clipboard-target="button"
+  data-anchor-id="REQ-TODAY-001"
+>
+  <span class="anchor_base_icon" data-copy-clipboard-target="copyIcon">
+    <span class="svg_icon_not_hover_visible"><svg
+  class="svg_icon"
+  viewBox="0 0 16 16"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.5"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <circle cx="8" cy="3" r="1"></circle>
+  <line x1="8" y1="4" x2="8" y2="14.5"></line>
+  <path d="M5.5,6 C5.5,6 7,6 10.5,6 C10.5,6 5.5,6 5.5,6 Z"/>
+  <path d="M2,11 C3,10 3.5,9.5 3.5,9.5 C3.5,12 5,13 8,13 C11,13 12.5,12 12.5,9.5 C12.5,9.5 13,10 14,11"/>
+</svg></span>
+    <span class="svg_icon_hover_visible"><svg
+  class="svg_icon"
+  viewBox="0 0 16 16"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.5"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M8,2 L12,2 C13,2 14,3 14,4 L14,8 C14,9 13,10 12,10 L8,10 C7,10 6,9 6,8 L6,4 C6,3 7,2 8,2 Z"/>
+  <path d="M10,12 C10,13 9,14 8,14 L4,14 C3,14 2,13 2,12 L2,8 C2,7 3,6 4,6"/>
+</svg></span>
+  </span>
+  <div class="copy_to_clipboard-cover" data-copy-clipboard-target="cover"></div>
+  <span class="anchor_button_text">REQ-TODAY-001</span>
+</div>
+    </div></sdoc-anchor>
+
+    
+    
+
+
+<sdoc-node-content
+  node-view="simple"
+  data-level="6.1"
+  data-testid="requirement-style-simple"
+>
+  
+  
+  
+  <sdoc-node-title
+    data-level="6.1"
+  >
+    <sdoc-autogen>6.1.&nbsp;Show the remaining energy</sdoc-autogen>
+  </sdoc-node-title>
+
+
+  
+  <sdoc-node-uid><sdoc-autogen>REQ-TODAY-001</sdoc-autogen></sdoc-node-uid>
+  
+    <sdoc-node-field data-field-label="statement">
+      <sdoc-autogen><div class="document">
+<p>The app shall show the energy that the user can still eat today, which is the daily energy goal minus the energy eaten today. The energy burned by exercise shall not add to the remaining energy, because the daily goal already accounts for exercise.</p>
+</div>
+</sdoc-autogen>
+    </sdoc-node-field>
+</sdoc-node-content>
+
+
+    </sdoc-node></div>
+            <div class="content_item" data-role="children">
+</div>
+          </section>
+          <section class="content_section">
+            <div class="content_item" data-role="parents">
+</div>
+            <div class="content_item" data-role="current">
+
+
+
+  <sdoc-node
+    node-style="card"
+    node-role="requirement"
+      node-type="REQUIREMENT"
+    data-testid="node-requirement"
+  >
+
+    
+    <sdoc-anchor
+  id="REQ-TODAY-002"
+  data-anchor="REQ-TODAY-002"
+  node-role="requirement"
+  data-uid="REQ-TODAY-002"
+  
+  
+>
+  
+  <div class="anchor_block" data-testid="anchor_hover_button">
+    
+      
+<div
+  class="anchor_button"
+  title="Click to copy"
+  data-testid="section-anchor-button"
+  data-copy-clipboard-target="button"
+  data-anchor-id="REQ-TODAY-002"
+>
+  <span class="anchor_base_icon" data-copy-clipboard-target="copyIcon">
+    <span class="svg_icon_not_hover_visible"><svg
+  class="svg_icon"
+  viewBox="0 0 16 16"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.5"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <circle cx="8" cy="3" r="1"></circle>
+  <line x1="8" y1="4" x2="8" y2="14.5"></line>
+  <path d="M5.5,6 C5.5,6 7,6 10.5,6 C10.5,6 5.5,6 5.5,6 Z"/>
+  <path d="M2,11 C3,10 3.5,9.5 3.5,9.5 C3.5,12 5,13 8,13 C11,13 12.5,12 12.5,9.5 C12.5,9.5 13,10 14,11"/>
+</svg></span>
+    <span class="svg_icon_hover_visible"><svg
+  class="svg_icon"
+  viewBox="0 0 16 16"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.5"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M8,2 L12,2 C13,2 14,3 14,4 L14,8 C14,9 13,10 12,10 L8,10 C7,10 6,9 6,8 L6,4 C6,3 7,2 8,2 Z"/>
+  <path d="M10,12 C10,13 9,14 8,14 L4,14 C3,14 2,13 2,12 L2,8 C2,7 3,6 4,6"/>
+</svg></span>
+  </span>
+  <div class="copy_to_clipboard-cover" data-copy-clipboard-target="cover"></div>
+  <span class="anchor_button_text">REQ-TODAY-002</span>
+</div>
+    </div></sdoc-anchor>
+
+    
+    
+
+
+<sdoc-node-content
+  node-view="simple"
+  data-level="6.2"
+  data-testid="requirement-style-simple"
+>
+  
+  
+  
+  <sdoc-node-title
+    data-level="6.2"
+  >
+    <sdoc-autogen>6.2.&nbsp;Show today&#39;s totals</sdoc-autogen>
+  </sdoc-node-title>
+
+
+  
+  <sdoc-node-uid><sdoc-autogen>REQ-TODAY-002</sdoc-autogen></sdoc-node-uid>
+  
+    <sdoc-node-field data-field-label="statement">
+      <sdoc-autogen><div class="document">
+<p>The app shall show the energy eaten today, the energy burned by exercise today, and the protein eaten today against the protein goal.</p>
+</div>
+</sdoc-autogen>
+    </sdoc-node-field>
+</sdoc-node-content>
+
+
+    </sdoc-node></div>
+            <div class="content_item" data-role="children">
+</div>
+          </section>
+          <section class="content_section">
+            <div class="content_item" data-role="parents">
+</div>
+            <div class="content_item" data-role="current">
+
+
+
+  <sdoc-node
+    node-style="card"
+    node-role="requirement"
+      node-type="REQUIREMENT"
+    data-testid="node-requirement"
+  >
+
+    
+    <sdoc-anchor
+  id="REQ-TODAY-003"
+  data-anchor="REQ-TODAY-003"
+  node-role="requirement"
+  data-uid="REQ-TODAY-003"
+  
+  
+>
+  
+  <div class="anchor_block" data-testid="anchor_hover_button">
+    
+      
+<div
+  class="anchor_button"
+  title="Click to copy"
+  data-testid="section-anchor-button"
+  data-copy-clipboard-target="button"
+  data-anchor-id="REQ-TODAY-003"
+>
+  <span class="anchor_base_icon" data-copy-clipboard-target="copyIcon">
+    <span class="svg_icon_not_hover_visible"><svg
+  class="svg_icon"
+  viewBox="0 0 16 16"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.5"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <circle cx="8" cy="3" r="1"></circle>
+  <line x1="8" y1="4" x2="8" y2="14.5"></line>
+  <path d="M5.5,6 C5.5,6 7,6 10.5,6 C10.5,6 5.5,6 5.5,6 Z"/>
+  <path d="M2,11 C3,10 3.5,9.5 3.5,9.5 C3.5,12 5,13 8,13 C11,13 12.5,12 12.5,9.5 C12.5,9.5 13,10 14,11"/>
+</svg></span>
+    <span class="svg_icon_hover_visible"><svg
+  class="svg_icon"
+  viewBox="0 0 16 16"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.5"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M8,2 L12,2 C13,2 14,3 14,4 L14,8 C14,9 13,10 12,10 L8,10 C7,10 6,9 6,8 L6,4 C6,3 7,2 8,2 Z"/>
+  <path d="M10,12 C10,13 9,14 8,14 L4,14 C3,14 2,13 2,12 L2,8 C2,7 3,6 4,6"/>
+</svg></span>
+  </span>
+  <div class="copy_to_clipboard-cover" data-copy-clipboard-target="cover"></div>
+  <span class="anchor_button_text">REQ-TODAY-003</span>
+</div>
+    </div></sdoc-anchor>
+
+    
+    
+
+
+<sdoc-node-content
+  node-view="simple"
+  data-level="6.3"
+  data-testid="requirement-style-simple"
+>
+  
+  
+  
+  <sdoc-node-title
+    data-level="6.3"
+  >
+    <sdoc-autogen>6.3.&nbsp;Show the body weight</sdoc-autogen>
+  </sdoc-node-title>
+
+
+  
+  <sdoc-node-uid><sdoc-autogen>REQ-TODAY-003</sdoc-autogen></sdoc-node-uid>
+  
+    <sdoc-node-field data-field-label="statement">
+      <sdoc-autogen><div class="document">
+<p>The app shall show the latest body weight and its recent trend.</p>
+</div>
+</sdoc-autogen>
+    </sdoc-node-field>
+</sdoc-node-content>
+
+
+    </sdoc-node></div>
+            <div class="content_item" data-role="children">
+</div>
+          </section>
+          <section class="content_section">
+            <div class="content_item" data-role="parents">
+</div>
+            <div class="content_item" data-role="current">
+
+
+
+  <sdoc-node
+    node-style="card"
+    node-role="requirement"
+      node-type="REQUIREMENT"
+    data-testid="node-requirement"
+  >
+
+    
+    <sdoc-anchor
+  id="REQ-TODAY-004"
+  data-anchor="REQ-TODAY-004"
+  node-role="requirement"
+  data-uid="REQ-TODAY-004"
+  
+  
+>
+  
+  <div class="anchor_block" data-testid="anchor_hover_button">
+    
+      
+<div
+  class="anchor_button"
+  title="Click to copy"
+  data-testid="section-anchor-button"
+  data-copy-clipboard-target="button"
+  data-anchor-id="REQ-TODAY-004"
+>
+  <span class="anchor_base_icon" data-copy-clipboard-target="copyIcon">
+    <span class="svg_icon_not_hover_visible"><svg
+  class="svg_icon"
+  viewBox="0 0 16 16"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.5"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <circle cx="8" cy="3" r="1"></circle>
+  <line x1="8" y1="4" x2="8" y2="14.5"></line>
+  <path d="M5.5,6 C5.5,6 7,6 10.5,6 C10.5,6 5.5,6 5.5,6 Z"/>
+  <path d="M2,11 C3,10 3.5,9.5 3.5,9.5 C3.5,12 5,13 8,13 C11,13 12.5,12 12.5,9.5 C12.5,9.5 13,10 14,11"/>
+</svg></span>
+    <span class="svg_icon_hover_visible"><svg
+  class="svg_icon"
+  viewBox="0 0 16 16"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.5"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M8,2 L12,2 C13,2 14,3 14,4 L14,8 C14,9 13,10 12,10 L8,10 C7,10 6,9 6,8 L6,4 C6,3 7,2 8,2 Z"/>
+  <path d="M10,12 C10,13 9,14 8,14 L4,14 C3,14 2,13 2,12 L2,8 C2,7 3,6 4,6"/>
+</svg></span>
+  </span>
+  <div class="copy_to_clipboard-cover" data-copy-clipboard-target="cover"></div>
+  <span class="anchor_button_text">REQ-TODAY-004</span>
+</div>
+    </div></sdoc-anchor>
+
+    
+    
+
+
+<sdoc-node-content
+  node-view="simple"
+  data-level="6.4"
+  data-testid="requirement-style-simple"
+>
+  
+  
+  
+  <sdoc-node-title
+    data-level="6.4"
+  >
+    <sdoc-autogen>6.4.&nbsp;Start today&#39;s menu</sdoc-autogen>
+  </sdoc-node-title>
+
+
+  
+  <sdoc-node-uid><sdoc-autogen>REQ-TODAY-004</sdoc-autogen></sdoc-node-uid>
+  
+    <sdoc-node-field data-field-label="statement">
+      <sdoc-autogen><div class="document">
+<p>The app shall let the user start a workout from today's menu with a single tap.</p>
+</div>
+</sdoc-autogen>
+    </sdoc-node-field>
+</sdoc-node-content>
+
+
+    </sdoc-node></div>
+            <div class="content_item" data-role="children">
+</div>
+          </section>
+          <section class="content_section">
+            <div class="content_item" data-role="parents">
+</div>
+            <div class="content_item" data-role="current">
+
+
+
+  <sdoc-node
+    node-style="card"
+    node-role="requirement"
+      node-type="SECTION"
+    data-testid="node-requirement"
+  >
+
+    
+    <sdoc-anchor
+  id="7-History"
+  data-anchor="7-History"
+  node-role="requirement"
+  
+  
+>
+  </sdoc-anchor>
+
+    
+    
+
+
+<sdoc-node-content
+  node-view="simple"
+  data-level="7"
+  data-testid="requirement-style-simple"
+>
+  
+  
+  
+  <sdoc-node-title
+    data-level="7"
+  >
+    <h2><sdoc-autogen>7.&nbsp;History</sdoc-autogen></h2>
+  </sdoc-node-title>
+
+
+  
+  
+</sdoc-node-content>
+
+
+    </sdoc-node></div>
+            <div class="content_item" data-role="children">
+</div>
+          </section>
+          <section class="content_section">
+            <div class="content_item" data-role="parents">
+</div>
+            <div class="content_item" data-role="current">
+
+
+
+  <sdoc-node
+    node-style="card"
+    node-role="requirement"
+      node-type="REQUIREMENT"
+    data-testid="node-requirement"
+  >
+
+    
+    <sdoc-anchor
+  id="REQ-HISTORY-001"
+  data-anchor="REQ-HISTORY-001"
+  node-role="requirement"
+  data-uid="REQ-HISTORY-001"
+  
+  
+>
+  
+  <div class="anchor_block" data-testid="anchor_hover_button">
+    
+      
+<div
+  class="anchor_button"
+  title="Click to copy"
+  data-testid="section-anchor-button"
+  data-copy-clipboard-target="button"
+  data-anchor-id="REQ-HISTORY-001"
+>
+  <span class="anchor_base_icon" data-copy-clipboard-target="copyIcon">
+    <span class="svg_icon_not_hover_visible"><svg
+  class="svg_icon"
+  viewBox="0 0 16 16"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.5"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <circle cx="8" cy="3" r="1"></circle>
+  <line x1="8" y1="4" x2="8" y2="14.5"></line>
+  <path d="M5.5,6 C5.5,6 7,6 10.5,6 C10.5,6 5.5,6 5.5,6 Z"/>
+  <path d="M2,11 C3,10 3.5,9.5 3.5,9.5 C3.5,12 5,13 8,13 C11,13 12.5,12 12.5,9.5 C12.5,9.5 13,10 14,11"/>
+</svg></span>
+    <span class="svg_icon_hover_visible"><svg
+  class="svg_icon"
+  viewBox="0 0 16 16"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.5"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M8,2 L12,2 C13,2 14,3 14,4 L14,8 C14,9 13,10 12,10 L8,10 C7,10 6,9 6,8 L6,4 C6,3 7,2 8,2 Z"/>
+  <path d="M10,12 C10,13 9,14 8,14 L4,14 C3,14 2,13 2,12 L2,8 C2,7 3,6 4,6"/>
+</svg></span>
+  </span>
+  <div class="copy_to_clipboard-cover" data-copy-clipboard-target="cover"></div>
+  <span class="anchor_button_text">REQ-HISTORY-001</span>
+</div>
+    </div></sdoc-anchor>
+
+    
+    
+
+
+<sdoc-node-content
+  node-view="simple"
+  data-level="7.1"
+  data-testid="requirement-style-simple"
+>
+  
+  
+  
+  <sdoc-node-title
+    data-level="7.1"
+  >
+    <sdoc-autogen>7.1.&nbsp;Show the calendar</sdoc-autogen>
+  </sdoc-node-title>
+
+
+  
+  <sdoc-node-uid><sdoc-autogen>REQ-HISTORY-001</sdoc-autogen></sdoc-node-uid>
+  
+    <sdoc-node-field data-field-label="statement">
+      <sdoc-autogen><div class="document">
+<p>The app shall show a monthly calendar that marks the days with weight training, the days with cardio, and the days within the energy goal.</p>
+</div>
+</sdoc-autogen>
+    </sdoc-node-field>
+</sdoc-node-content>
+
+
+    </sdoc-node></div>
+            <div class="content_item" data-role="children">
+</div>
+          </section>
+          <section class="content_section">
+            <div class="content_item" data-role="parents">
+</div>
+            <div class="content_item" data-role="current">
+
+
+
+  <sdoc-node
+    node-style="card"
+    node-role="requirement"
+      node-type="REQUIREMENT"
+    data-testid="node-requirement"
+  >
+
+    
+    <sdoc-anchor
+  id="REQ-HISTORY-002"
+  data-anchor="REQ-HISTORY-002"
+  node-role="requirement"
+  data-uid="REQ-HISTORY-002"
+  
+  
+>
+  
+  <div class="anchor_block" data-testid="anchor_hover_button">
+    
+      
+<div
+  class="anchor_button"
+  title="Click to copy"
+  data-testid="section-anchor-button"
+  data-copy-clipboard-target="button"
+  data-anchor-id="REQ-HISTORY-002"
+>
+  <span class="anchor_base_icon" data-copy-clipboard-target="copyIcon">
+    <span class="svg_icon_not_hover_visible"><svg
+  class="svg_icon"
+  viewBox="0 0 16 16"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.5"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <circle cx="8" cy="3" r="1"></circle>
+  <line x1="8" y1="4" x2="8" y2="14.5"></line>
+  <path d="M5.5,6 C5.5,6 7,6 10.5,6 C10.5,6 5.5,6 5.5,6 Z"/>
+  <path d="M2,11 C3,10 3.5,9.5 3.5,9.5 C3.5,12 5,13 8,13 C11,13 12.5,12 12.5,9.5 C12.5,9.5 13,10 14,11"/>
+</svg></span>
+    <span class="svg_icon_hover_visible"><svg
+  class="svg_icon"
+  viewBox="0 0 16 16"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.5"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M8,2 L12,2 C13,2 14,3 14,4 L14,8 C14,9 13,10 12,10 L8,10 C7,10 6,9 6,8 L6,4 C6,3 7,2 8,2 Z"/>
+  <path d="M10,12 C10,13 9,14 8,14 L4,14 C3,14 2,13 2,12 L2,8 C2,7 3,6 4,6"/>
+</svg></span>
+  </span>
+  <div class="copy_to_clipboard-cover" data-copy-clipboard-target="cover"></div>
+  <span class="anchor_button_text">REQ-HISTORY-002</span>
+</div>
+    </div></sdoc-anchor>
+
+    
+    
+
+
+<sdoc-node-content
+  node-view="simple"
+  data-level="7.2"
+  data-testid="requirement-style-simple"
+>
+  
+  
+  
+  <sdoc-node-title
+    data-level="7.2"
+  >
+    <sdoc-autogen>7.2.&nbsp;Show a day</sdoc-autogen>
+  </sdoc-node-title>
+
+
+  
+  <sdoc-node-uid><sdoc-autogen>REQ-HISTORY-002</sdoc-autogen></sdoc-node-uid>
+  
+    <sdoc-node-field data-field-label="statement">
+      <sdoc-autogen><div class="document">
+<p>When the user selects a day in the calendar, the app shall show the body weight, the meals, and the workouts of that day.</p>
+</div>
+</sdoc-autogen>
+    </sdoc-node-field>
+</sdoc-node-content>
+
+
+    </sdoc-node></div>
+            <div class="content_item" data-role="children">
+</div>
+          </section>
+          <section class="content_section">
+            <div class="content_item" data-role="parents">
+</div>
+            <div class="content_item" data-role="current">
+
+
+
+  <sdoc-node
+    node-style="card"
+    node-role="requirement"
+      node-type="REQUIREMENT"
+    data-testid="node-requirement"
+  >
+
+    
+    <sdoc-anchor
+  id="REQ-HISTORY-003"
+  data-anchor="REQ-HISTORY-003"
+  node-role="requirement"
+  data-uid="REQ-HISTORY-003"
+  
+  
+>
+  
+  <div class="anchor_block" data-testid="anchor_hover_button">
+    
+      
+<div
+  class="anchor_button"
+  title="Click to copy"
+  data-testid="section-anchor-button"
+  data-copy-clipboard-target="button"
+  data-anchor-id="REQ-HISTORY-003"
+>
+  <span class="anchor_base_icon" data-copy-clipboard-target="copyIcon">
+    <span class="svg_icon_not_hover_visible"><svg
+  class="svg_icon"
+  viewBox="0 0 16 16"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.5"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <circle cx="8" cy="3" r="1"></circle>
+  <line x1="8" y1="4" x2="8" y2="14.5"></line>
+  <path d="M5.5,6 C5.5,6 7,6 10.5,6 C10.5,6 5.5,6 5.5,6 Z"/>
+  <path d="M2,11 C3,10 3.5,9.5 3.5,9.5 C3.5,12 5,13 8,13 C11,13 12.5,12 12.5,9.5 C12.5,9.5 13,10 14,11"/>
+</svg></span>
+    <span class="svg_icon_hover_visible"><svg
+  class="svg_icon"
+  viewBox="0 0 16 16"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.5"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M8,2 L12,2 C13,2 14,3 14,4 L14,8 C14,9 13,10 12,10 L8,10 C7,10 6,9 6,8 L6,4 C6,3 7,2 8,2 Z"/>
+  <path d="M10,12 C10,13 9,14 8,14 L4,14 C3,14 2,13 2,12 L2,8 C2,7 3,6 4,6"/>
+</svg></span>
+  </span>
+  <div class="copy_to_clipboard-cover" data-copy-clipboard-target="cover"></div>
+  <span class="anchor_button_text">REQ-HISTORY-003</span>
+</div>
+    </div></sdoc-anchor>
+
+    
+    
+
+
+<sdoc-node-content
+  node-view="simple"
+  data-level="7.3"
+  data-testid="requirement-style-simple"
+>
+  
+  
+  
+  <sdoc-node-title
+    data-level="7.3"
+  >
+    <sdoc-autogen>7.3.&nbsp;Show the weight progression</sdoc-autogen>
+  </sdoc-node-title>
+
+
+  
+  <sdoc-node-uid><sdoc-autogen>REQ-HISTORY-003</sdoc-autogen></sdoc-node-uid>
+  
+    <sdoc-node-field data-field-label="statement">
+      <sdoc-autogen><div class="document">
+<p>The app shall show a chart of the maximum weight of each exercise over time.</p>
+</div>
+</sdoc-autogen>
+    </sdoc-node-field>
+</sdoc-node-content>
+
+
+    </sdoc-node></div>
+            <div class="content_item" data-role="children">
+</div>
+          </section>
+          <section class="content_section">
+            <div class="content_item" data-role="parents">
+</div>
+            <div class="content_item" data-role="current">
+
+
+
+  <sdoc-node
+    node-style="card"
+    node-role="requirement"
+      node-type="REQUIREMENT"
+    data-testid="node-requirement"
+  >
+
+    
+    <sdoc-anchor
+  id="REQ-HISTORY-004"
+  data-anchor="REQ-HISTORY-004"
+  node-role="requirement"
+  data-uid="REQ-HISTORY-004"
+  
+  
+>
+  
+  <div class="anchor_block" data-testid="anchor_hover_button">
+    
+      
+<div
+  class="anchor_button"
+  title="Click to copy"
+  data-testid="section-anchor-button"
+  data-copy-clipboard-target="button"
+  data-anchor-id="REQ-HISTORY-004"
+>
+  <span class="anchor_base_icon" data-copy-clipboard-target="copyIcon">
+    <span class="svg_icon_not_hover_visible"><svg
+  class="svg_icon"
+  viewBox="0 0 16 16"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.5"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <circle cx="8" cy="3" r="1"></circle>
+  <line x1="8" y1="4" x2="8" y2="14.5"></line>
+  <path d="M5.5,6 C5.5,6 7,6 10.5,6 C10.5,6 5.5,6 5.5,6 Z"/>
+  <path d="M2,11 C3,10 3.5,9.5 3.5,9.5 C3.5,12 5,13 8,13 C11,13 12.5,12 12.5,9.5 C12.5,9.5 13,10 14,11"/>
+</svg></span>
+    <span class="svg_icon_hover_visible"><svg
+  class="svg_icon"
+  viewBox="0 0 16 16"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.5"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M8,2 L12,2 C13,2 14,3 14,4 L14,8 C14,9 13,10 12,10 L8,10 C7,10 6,9 6,8 L6,4 C6,3 7,2 8,2 Z"/>
+  <path d="M10,12 C10,13 9,14 8,14 L4,14 C3,14 2,13 2,12 L2,8 C2,7 3,6 4,6"/>
+</svg></span>
+  </span>
+  <div class="copy_to_clipboard-cover" data-copy-clipboard-target="cover"></div>
+  <span class="anchor_button_text">REQ-HISTORY-004</span>
+</div>
+    </div></sdoc-anchor>
+
+    
+    
+
+
+<sdoc-node-content
+  node-view="simple"
+  data-level="7.4"
+  data-testid="requirement-style-simple"
+>
+  
+  
+  
+  <sdoc-node-title
+    data-level="7.4"
+  >
+    <sdoc-autogen>7.4.&nbsp;Show the energy trend</sdoc-autogen>
+  </sdoc-node-title>
+
+
+  
+  <sdoc-node-uid><sdoc-autogen>REQ-HISTORY-004</sdoc-autogen></sdoc-node-uid>
+  
+    <sdoc-node-field data-field-label="statement">
+      <sdoc-autogen><div class="document">
+<p>The app shall show a chart of the daily energy eaten with the goal line, the average, and the number of days within the goal.</p>
+</div>
+</sdoc-autogen>
+    </sdoc-node-field>
+</sdoc-node-content>
+
+
+    </sdoc-node></div>
+            <div class="content_item" data-role="children">
+</div>
+          </section>
+          <section class="content_section">
+            <div class="content_item" data-role="parents">
+</div>
+            <div class="content_item" data-role="current">
+
+
+
+  <sdoc-node
+    node-style="card"
+    node-role="requirement"
+      node-type="SECTION"
+    data-testid="node-requirement"
+  >
+
+    
+    <sdoc-anchor
+  id="8-Apple-Health"
+  data-anchor="8-Apple-Health"
+  node-role="requirement"
+  
+  
+>
+  </sdoc-anchor>
+
+    
+    
+
+
+<sdoc-node-content
+  node-view="simple"
+  data-level="8"
+  data-testid="requirement-style-simple"
+>
+  
+  
+  
+  <sdoc-node-title
+    data-level="8"
+  >
+    <h2><sdoc-autogen>8.&nbsp;Apple Health</sdoc-autogen></h2>
+  </sdoc-node-title>
+
+
+  
+  
+</sdoc-node-content>
+
+
+    </sdoc-node></div>
+            <div class="content_item" data-role="children">
+</div>
+          </section>
+          <section class="content_section">
+            <div class="content_item" data-role="parents">
+</div>
+            <div class="content_item" data-role="current">
+
+
+
+  <sdoc-node
+    node-style="card"
+    node-role="requirement"
+      node-type="REQUIREMENT"
+    data-testid="node-requirement"
+  >
+
+    
+    <sdoc-anchor
+  id="REQ-HEALTH-001"
+  data-anchor="REQ-HEALTH-001"
+  node-role="requirement"
+  data-uid="REQ-HEALTH-001"
+  
+  
+>
+  
+  <div class="anchor_block" data-testid="anchor_hover_button">
+    
+      
+<div
+  class="anchor_button"
+  title="Click to copy"
+  data-testid="section-anchor-button"
+  data-copy-clipboard-target="button"
+  data-anchor-id="REQ-HEALTH-001"
+>
+  <span class="anchor_base_icon" data-copy-clipboard-target="copyIcon">
+    <span class="svg_icon_not_hover_visible"><svg
+  class="svg_icon"
+  viewBox="0 0 16 16"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.5"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <circle cx="8" cy="3" r="1"></circle>
+  <line x1="8" y1="4" x2="8" y2="14.5"></line>
+  <path d="M5.5,6 C5.5,6 7,6 10.5,6 C10.5,6 5.5,6 5.5,6 Z"/>
+  <path d="M2,11 C3,10 3.5,9.5 3.5,9.5 C3.5,12 5,13 8,13 C11,13 12.5,12 12.5,9.5 C12.5,9.5 13,10 14,11"/>
+</svg></span>
+    <span class="svg_icon_hover_visible"><svg
+  class="svg_icon"
+  viewBox="0 0 16 16"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.5"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M8,2 L12,2 C13,2 14,3 14,4 L14,8 C14,9 13,10 12,10 L8,10 C7,10 6,9 6,8 L6,4 C6,3 7,2 8,2 Z"/>
+  <path d="M10,12 C10,13 9,14 8,14 L4,14 C3,14 2,13 2,12 L2,8 C2,7 3,6 4,6"/>
+</svg></span>
+  </span>
+  <div class="copy_to_clipboard-cover" data-copy-clipboard-target="cover"></div>
+  <span class="anchor_button_text">REQ-HEALTH-001</span>
+</div>
+    </div></sdoc-anchor>
+
+    
+    
+
+
+<sdoc-node-content
+  node-view="simple"
+  data-level="8.1"
+  data-testid="requirement-style-simple"
+>
+  
+  
+  
+  <sdoc-node-title
+    data-level="8.1"
+  >
+    <sdoc-autogen>8.1.&nbsp;Write workouts</sdoc-autogen>
+  </sdoc-node-title>
+
+
+  
+  <sdoc-node-uid><sdoc-autogen>REQ-HEALTH-001</sdoc-autogen></sdoc-node-uid>
+  
+    <sdoc-node-field data-field-label="statement">
+      <sdoc-autogen><div class="document">
+<p>When the user finishes a workout, the app shall write the weight training and the cardio to Apple Health as workouts with their active energy.</p>
+</div>
+</sdoc-autogen>
+    </sdoc-node-field>
+</sdoc-node-content>
+
+
+    </sdoc-node></div>
+            <div class="content_item" data-role="children">
+</div>
+          </section>
+          <section class="content_section">
+            <div class="content_item" data-role="parents">
+</div>
+            <div class="content_item" data-role="current">
+
+
+
+  <sdoc-node
+    node-style="card"
+    node-role="requirement"
+      node-type="REQUIREMENT"
+    data-testid="node-requirement"
+  >
+
+    
+    <sdoc-anchor
+  id="REQ-HEALTH-002"
+  data-anchor="REQ-HEALTH-002"
+  node-role="requirement"
+  data-uid="REQ-HEALTH-002"
+  
+  
+>
+  
+  <div class="anchor_block" data-testid="anchor_hover_button">
+    
+      
+<div
+  class="anchor_button"
+  title="Click to copy"
+  data-testid="section-anchor-button"
+  data-copy-clipboard-target="button"
+  data-anchor-id="REQ-HEALTH-002"
+>
+  <span class="anchor_base_icon" data-copy-clipboard-target="copyIcon">
+    <span class="svg_icon_not_hover_visible"><svg
+  class="svg_icon"
+  viewBox="0 0 16 16"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.5"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <circle cx="8" cy="3" r="1"></circle>
+  <line x1="8" y1="4" x2="8" y2="14.5"></line>
+  <path d="M5.5,6 C5.5,6 7,6 10.5,6 C10.5,6 5.5,6 5.5,6 Z"/>
+  <path d="M2,11 C3,10 3.5,9.5 3.5,9.5 C3.5,12 5,13 8,13 C11,13 12.5,12 12.5,9.5 C12.5,9.5 13,10 14,11"/>
+</svg></span>
+    <span class="svg_icon_hover_visible"><svg
+  class="svg_icon"
+  viewBox="0 0 16 16"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.5"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M8,2 L12,2 C13,2 14,3 14,4 L14,8 C14,9 13,10 12,10 L8,10 C7,10 6,9 6,8 L6,4 C6,3 7,2 8,2 Z"/>
+  <path d="M10,12 C10,13 9,14 8,14 L4,14 C3,14 2,13 2,12 L2,8 C2,7 3,6 4,6"/>
+</svg></span>
+  </span>
+  <div class="copy_to_clipboard-cover" data-copy-clipboard-target="cover"></div>
+  <span class="anchor_button_text">REQ-HEALTH-002</span>
+</div>
+    </div></sdoc-anchor>
+
+    
+    
+
+
+<sdoc-node-content
+  node-view="simple"
+  data-level="8.2"
+  data-testid="requirement-style-simple"
+>
+  
+  
+  
+  <sdoc-node-title
+    data-level="8.2"
+  >
+    <sdoc-autogen>8.2.&nbsp;Write meals</sdoc-autogen>
+  </sdoc-node-title>
+
+
+  
+  <sdoc-node-uid><sdoc-autogen>REQ-HEALTH-002</sdoc-autogen></sdoc-node-uid>
+  
+    <sdoc-node-field data-field-label="statement">
+      <sdoc-autogen><div class="document">
+<p>The app shall write the energy, the protein, the fat, and the carbohydrate of each meal to Apple Health.</p>
+</div>
+</sdoc-autogen>
+    </sdoc-node-field>
+</sdoc-node-content>
+
+
+    </sdoc-node></div>
+            <div class="content_item" data-role="children">
+</div>
+          </section>
+          <section class="content_section">
+            <div class="content_item" data-role="parents">
+</div>
+            <div class="content_item" data-role="current">
+
+
+
+  <sdoc-node
+    node-style="card"
+    node-role="requirement"
+      node-type="REQUIREMENT"
+    data-testid="node-requirement"
+  >
+
+    
+    <sdoc-anchor
+  id="REQ-HEALTH-003"
+  data-anchor="REQ-HEALTH-003"
+  node-role="requirement"
+  data-uid="REQ-HEALTH-003"
+  
+  
+>
+  
+  <div class="anchor_block" data-testid="anchor_hover_button">
+    
+      
+<div
+  class="anchor_button"
+  title="Click to copy"
+  data-testid="section-anchor-button"
+  data-copy-clipboard-target="button"
+  data-anchor-id="REQ-HEALTH-003"
+>
+  <span class="anchor_base_icon" data-copy-clipboard-target="copyIcon">
+    <span class="svg_icon_not_hover_visible"><svg
+  class="svg_icon"
+  viewBox="0 0 16 16"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.5"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <circle cx="8" cy="3" r="1"></circle>
+  <line x1="8" y1="4" x2="8" y2="14.5"></line>
+  <path d="M5.5,6 C5.5,6 7,6 10.5,6 C10.5,6 5.5,6 5.5,6 Z"/>
+  <path d="M2,11 C3,10 3.5,9.5 3.5,9.5 C3.5,12 5,13 8,13 C11,13 12.5,12 12.5,9.5 C12.5,9.5 13,10 14,11"/>
+</svg></span>
+    <span class="svg_icon_hover_visible"><svg
+  class="svg_icon"
+  viewBox="0 0 16 16"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.5"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M8,2 L12,2 C13,2 14,3 14,4 L14,8 C14,9 13,10 12,10 L8,10 C7,10 6,9 6,8 L6,4 C6,3 7,2 8,2 Z"/>
+  <path d="M10,12 C10,13 9,14 8,14 L4,14 C3,14 2,13 2,12 L2,8 C2,7 3,6 4,6"/>
+</svg></span>
+  </span>
+  <div class="copy_to_clipboard-cover" data-copy-clipboard-target="cover"></div>
+  <span class="anchor_button_text">REQ-HEALTH-003</span>
+</div>
+    </div></sdoc-anchor>
+
+    
+    
+
+
+<sdoc-node-content
+  node-view="simple"
+  data-level="8.3"
+  data-testid="requirement-style-simple"
+>
+  
+  
+  
+  <sdoc-node-title
+    data-level="8.3"
+  >
+    <sdoc-autogen>8.3.&nbsp;Read body weight and steps</sdoc-autogen>
+  </sdoc-node-title>
+
+
+  
+  <sdoc-node-uid><sdoc-autogen>REQ-HEALTH-003</sdoc-autogen></sdoc-node-uid>
+  
+    <sdoc-node-field data-field-label="statement">
+      <sdoc-autogen><div class="document">
+<p>The app shall read the body weight and the step count from Apple Health.</p>
+</div>
+</sdoc-autogen>
+    </sdoc-node-field>
+</sdoc-node-content>
+
+
+    </sdoc-node></div>
+            <div class="content_item" data-role="children">
+</div>
+          </section>
+          <section class="content_section">
+            <div class="content_item" data-role="parents">
+</div>
+            <div class="content_item" data-role="current">
+
+
+
+  <sdoc-node
+    node-style="card"
+    node-role="requirement"
+      node-type="REQUIREMENT"
+    data-testid="node-requirement"
+  >
+
+    
+    <sdoc-anchor
+  id="REQ-HEALTH-004"
+  data-anchor="REQ-HEALTH-004"
+  node-role="requirement"
+  data-uid="REQ-HEALTH-004"
+  
+  
+>
+  
+  <div class="anchor_block" data-testid="anchor_hover_button">
+    
+      
+<div
+  class="anchor_button"
+  title="Click to copy"
+  data-testid="section-anchor-button"
+  data-copy-clipboard-target="button"
+  data-anchor-id="REQ-HEALTH-004"
+>
+  <span class="anchor_base_icon" data-copy-clipboard-target="copyIcon">
+    <span class="svg_icon_not_hover_visible"><svg
+  class="svg_icon"
+  viewBox="0 0 16 16"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.5"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <circle cx="8" cy="3" r="1"></circle>
+  <line x1="8" y1="4" x2="8" y2="14.5"></line>
+  <path d="M5.5,6 C5.5,6 7,6 10.5,6 C10.5,6 5.5,6 5.5,6 Z"/>
+  <path d="M2,11 C3,10 3.5,9.5 3.5,9.5 C3.5,12 5,13 8,13 C11,13 12.5,12 12.5,9.5 C12.5,9.5 13,10 14,11"/>
+</svg></span>
+    <span class="svg_icon_hover_visible"><svg
+  class="svg_icon"
+  viewBox="0 0 16 16"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.5"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M8,2 L12,2 C13,2 14,3 14,4 L14,8 C14,9 13,10 12,10 L8,10 C7,10 6,9 6,8 L6,4 C6,3 7,2 8,2 Z"/>
+  <path d="M10,12 C10,13 9,14 8,14 L4,14 C3,14 2,13 2,12 L2,8 C2,7 3,6 4,6"/>
+</svg></span>
+  </span>
+  <div class="copy_to_clipboard-cover" data-copy-clipboard-target="cover"></div>
+  <span class="anchor_button_text">REQ-HEALTH-004</span>
+</div>
+    </div></sdoc-anchor>
+
+    
+    
+
+
+<sdoc-node-content
+  node-view="simple"
+  data-level="8.4"
+  data-testid="requirement-style-simple"
+>
+  
+  
+  
+  <sdoc-node-title
+    data-level="8.4"
+  >
+    <sdoc-autogen>8.4.&nbsp;Delete from Apple Health</sdoc-autogen>
+  </sdoc-node-title>
+
+
+  
+  <sdoc-node-uid><sdoc-autogen>REQ-HEALTH-004</sdoc-autogen></sdoc-node-uid>
+  
+    <sdoc-node-field data-field-label="statement">
+      <sdoc-autogen><div class="document">
+<p>When the user deletes a record in the app, the app shall delete the matching samples from Apple Health.</p>
+</div>
+</sdoc-autogen>
+    </sdoc-node-field>
+</sdoc-node-content>
+
+
+    </sdoc-node></div>
+            <div class="content_item" data-role="children">
+</div>
+          </section>
+          <section class="content_section">
+            <div class="content_item" data-role="parents">
+</div>
+            <div class="content_item" data-role="current">
+
+
+
+  <sdoc-node
+    node-style="card"
+    node-role="requirement"
+      node-type="SECTION"
+    data-testid="node-requirement"
+  >
+
+    
+    <sdoc-anchor
+  id="9-Settings-and-Data"
+  data-anchor="9-Settings-and-Data"
+  node-role="requirement"
+  
+  
+>
+  </sdoc-anchor>
+
+    
+    
+
+
+<sdoc-node-content
+  node-view="simple"
+  data-level="9"
+  data-testid="requirement-style-simple"
+>
+  
+  
+  
+  <sdoc-node-title
+    data-level="9"
+  >
+    <h2><sdoc-autogen>9.&nbsp;Settings and Data</sdoc-autogen></h2>
+  </sdoc-node-title>
+
+
+  
+  
+</sdoc-node-content>
+
+
+    </sdoc-node></div>
+            <div class="content_item" data-role="children">
+</div>
+          </section>
+          <section class="content_section">
+            <div class="content_item" data-role="parents">
+</div>
+            <div class="content_item" data-role="current">
+
+
+
+  <sdoc-node
+    node-style="card"
+    node-role="requirement"
+      node-type="REQUIREMENT"
+    data-testid="node-requirement"
+  >
+
+    
+    <sdoc-anchor
+  id="REQ-SETTINGS-001"
+  data-anchor="REQ-SETTINGS-001"
+  node-role="requirement"
+  data-uid="REQ-SETTINGS-001"
+  
+  
+>
+  
+  <div class="anchor_block" data-testid="anchor_hover_button">
+    
+      
+<div
+  class="anchor_button"
+  title="Click to copy"
+  data-testid="section-anchor-button"
+  data-copy-clipboard-target="button"
+  data-anchor-id="REQ-SETTINGS-001"
+>
+  <span class="anchor_base_icon" data-copy-clipboard-target="copyIcon">
+    <span class="svg_icon_not_hover_visible"><svg
+  class="svg_icon"
+  viewBox="0 0 16 16"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.5"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <circle cx="8" cy="3" r="1"></circle>
+  <line x1="8" y1="4" x2="8" y2="14.5"></line>
+  <path d="M5.5,6 C5.5,6 7,6 10.5,6 C10.5,6 5.5,6 5.5,6 Z"/>
+  <path d="M2,11 C3,10 3.5,9.5 3.5,9.5 C3.5,12 5,13 8,13 C11,13 12.5,12 12.5,9.5 C12.5,9.5 13,10 14,11"/>
+</svg></span>
+    <span class="svg_icon_hover_visible"><svg
+  class="svg_icon"
+  viewBox="0 0 16 16"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.5"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M8,2 L12,2 C13,2 14,3 14,4 L14,8 C14,9 13,10 12,10 L8,10 C7,10 6,9 6,8 L6,4 C6,3 7,2 8,2 Z"/>
+  <path d="M10,12 C10,13 9,14 8,14 L4,14 C3,14 2,13 2,12 L2,8 C2,7 3,6 4,6"/>
+</svg></span>
+  </span>
+  <div class="copy_to_clipboard-cover" data-copy-clipboard-target="cover"></div>
+  <span class="anchor_button_text">REQ-SETTINGS-001</span>
+</div>
+    </div></sdoc-anchor>
+
+    
+    
+
+
+<sdoc-node-content
+  node-view="simple"
+  data-level="9.1"
+  data-testid="requirement-style-simple"
+>
+  
+  
+  
+  <sdoc-node-title
+    data-level="9.1"
+  >
+    <sdoc-autogen>9.1.&nbsp;Set the daily goals</sdoc-autogen>
+  </sdoc-node-title>
+
+
+  
+  <sdoc-node-uid><sdoc-autogen>REQ-SETTINGS-001</sdoc-autogen></sdoc-node-uid>
+  
+    <sdoc-node-field data-field-label="statement">
+      <sdoc-autogen><div class="document">
+<p>The app shall let the user set the daily energy goal and the daily protein goal, each with the date from which it applies.</p>
+</div>
+</sdoc-autogen>
+    </sdoc-node-field>
+</sdoc-node-content>
+
+
+    </sdoc-node></div>
+            <div class="content_item" data-role="children">
+</div>
+          </section>
+          <section class="content_section">
+            <div class="content_item" data-role="parents">
+</div>
+            <div class="content_item" data-role="current">
+
+
+
+  <sdoc-node
+    node-style="card"
+    node-role="requirement"
+      node-type="REQUIREMENT"
+    data-testid="node-requirement"
+  >
+
+    
+    <sdoc-anchor
+  id="REQ-SETTINGS-002"
+  data-anchor="REQ-SETTINGS-002"
+  node-role="requirement"
+  data-uid="REQ-SETTINGS-002"
+  
+  
+>
+  
+  <div class="anchor_block" data-testid="anchor_hover_button">
+    
+      
+<div
+  class="anchor_button"
+  title="Click to copy"
+  data-testid="section-anchor-button"
+  data-copy-clipboard-target="button"
+  data-anchor-id="REQ-SETTINGS-002"
+>
+  <span class="anchor_base_icon" data-copy-clipboard-target="copyIcon">
+    <span class="svg_icon_not_hover_visible"><svg
+  class="svg_icon"
+  viewBox="0 0 16 16"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.5"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <circle cx="8" cy="3" r="1"></circle>
+  <line x1="8" y1="4" x2="8" y2="14.5"></line>
+  <path d="M5.5,6 C5.5,6 7,6 10.5,6 C10.5,6 5.5,6 5.5,6 Z"/>
+  <path d="M2,11 C3,10 3.5,9.5 3.5,9.5 C3.5,12 5,13 8,13 C11,13 12.5,12 12.5,9.5 C12.5,9.5 13,10 14,11"/>
+</svg></span>
+    <span class="svg_icon_hover_visible"><svg
+  class="svg_icon"
+  viewBox="0 0 16 16"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.5"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M8,2 L12,2 C13,2 14,3 14,4 L14,8 C14,9 13,10 12,10 L8,10 C7,10 6,9 6,8 L6,4 C6,3 7,2 8,2 Z"/>
+  <path d="M10,12 C10,13 9,14 8,14 L4,14 C3,14 2,13 2,12 L2,8 C2,7 3,6 4,6"/>
+</svg></span>
+  </span>
+  <div class="copy_to_clipboard-cover" data-copy-clipboard-target="cover"></div>
+  <span class="anchor_button_text">REQ-SETTINGS-002</span>
+</div>
+    </div></sdoc-anchor>
+
+    
+    
+
+
+<sdoc-node-content
+  node-view="simple"
+  data-level="9.2"
+  data-testid="requirement-style-simple"
+>
+  
+  
+  
+  <sdoc-node-title
+    data-level="9.2"
+  >
+    <sdoc-autogen>9.2.&nbsp;Call Claude without an API key</sdoc-autogen>
+  </sdoc-node-title>
+
+
+  
+  <sdoc-node-uid><sdoc-autogen>REQ-SETTINGS-002</sdoc-autogen></sdoc-node-uid>
+  
+    <sdoc-node-field data-field-label="statement">
+      <sdoc-autogen><div class="document">
+<p>The app shall call Claude through App Attest, so that the shipped app contains no API key. Only development builds shall accept a developer API key.</p>
+</div>
+</sdoc-autogen>
+    </sdoc-node-field>
+</sdoc-node-content>
+
+
+    </sdoc-node></div>
+            <div class="content_item" data-role="children">
+</div>
+          </section>
+          <section class="content_section">
+            <div class="content_item" data-role="parents">
+</div>
+            <div class="content_item" data-role="current">
+
+
+
+  <sdoc-node
+    node-style="card"
+    node-role="requirement"
+      node-type="REQUIREMENT"
+    data-testid="node-requirement"
+  >
+
+    
+    <sdoc-anchor
+  id="REQ-SETTINGS-003"
+  data-anchor="REQ-SETTINGS-003"
+  node-role="requirement"
+  data-uid="REQ-SETTINGS-003"
+  
+  
+>
+  
+  <div class="anchor_block" data-testid="anchor_hover_button">
+    
+      
+<div
+  class="anchor_button"
+  title="Click to copy"
+  data-testid="section-anchor-button"
+  data-copy-clipboard-target="button"
+  data-anchor-id="REQ-SETTINGS-003"
+>
+  <span class="anchor_base_icon" data-copy-clipboard-target="copyIcon">
+    <span class="svg_icon_not_hover_visible"><svg
+  class="svg_icon"
+  viewBox="0 0 16 16"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.5"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <circle cx="8" cy="3" r="1"></circle>
+  <line x1="8" y1="4" x2="8" y2="14.5"></line>
+  <path d="M5.5,6 C5.5,6 7,6 10.5,6 C10.5,6 5.5,6 5.5,6 Z"/>
+  <path d="M2,11 C3,10 3.5,9.5 3.5,9.5 C3.5,12 5,13 8,13 C11,13 12.5,12 12.5,9.5 C12.5,9.5 13,10 14,11"/>
+</svg></span>
+    <span class="svg_icon_hover_visible"><svg
+  class="svg_icon"
+  viewBox="0 0 16 16"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.5"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M8,2 L12,2 C13,2 14,3 14,4 L14,8 C14,9 13,10 12,10 L8,10 C7,10 6,9 6,8 L6,4 C6,3 7,2 8,2 Z"/>
+  <path d="M10,12 C10,13 9,14 8,14 L4,14 C3,14 2,13 2,12 L2,8 C2,7 3,6 4,6"/>
+</svg></span>
+  </span>
+  <div class="copy_to_clipboard-cover" data-copy-clipboard-target="cover"></div>
+  <span class="anchor_button_text">REQ-SETTINGS-003</span>
+</div>
+    </div></sdoc-anchor>
+
+    
+    
+
+
+<sdoc-node-content
+  node-view="simple"
+  data-level="9.3"
+  data-testid="requirement-style-simple"
+>
+  
+  
+  
+  <sdoc-node-title
+    data-level="9.3"
+  >
+    <sdoc-autogen>9.3.&nbsp;Sync through iCloud</sdoc-autogen>
+  </sdoc-node-title>
+
+
+  
+  <sdoc-node-uid><sdoc-autogen>REQ-SETTINGS-003</sdoc-autogen></sdoc-node-uid>
+  
+    <sdoc-node-field data-field-label="statement">
+      <sdoc-autogen><div class="document">
+<p>The app shall store records on the device and sync them through iCloud with the other devices of the same Apple Account.</p>
+</div>
+</sdoc-autogen>
+    </sdoc-node-field>
+</sdoc-node-content>
+
+
+    </sdoc-node></div>
+            <div class="content_item" data-role="children">
+</div>
+          </section>
+          <section class="content_section">
+            <div class="content_item" data-role="parents">
+</div>
+            <div class="content_item" data-role="current">
+
+
+
+  <sdoc-node
+    node-style="card"
+    node-role="requirement"
+      node-type="REQUIREMENT"
+    data-testid="node-requirement"
+  >
+
+    
+    <sdoc-anchor
+  id="REQ-SETTINGS-004"
+  data-anchor="REQ-SETTINGS-004"
+  node-role="requirement"
+  data-uid="REQ-SETTINGS-004"
+  
+  
+>
+  
+  <div class="anchor_block" data-testid="anchor_hover_button">
+    
+      
+<div
+  class="anchor_button"
+  title="Click to copy"
+  data-testid="section-anchor-button"
+  data-copy-clipboard-target="button"
+  data-anchor-id="REQ-SETTINGS-004"
+>
+  <span class="anchor_base_icon" data-copy-clipboard-target="copyIcon">
+    <span class="svg_icon_not_hover_visible"><svg
+  class="svg_icon"
+  viewBox="0 0 16 16"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.5"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <circle cx="8" cy="3" r="1"></circle>
+  <line x1="8" y1="4" x2="8" y2="14.5"></line>
+  <path d="M5.5,6 C5.5,6 7,6 10.5,6 C10.5,6 5.5,6 5.5,6 Z"/>
+  <path d="M2,11 C3,10 3.5,9.5 3.5,9.5 C3.5,12 5,13 8,13 C11,13 12.5,12 12.5,9.5 C12.5,9.5 13,10 14,11"/>
+</svg></span>
+    <span class="svg_icon_hover_visible"><svg
+  class="svg_icon"
+  viewBox="0 0 16 16"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.5"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M8,2 L12,2 C13,2 14,3 14,4 L14,8 C14,9 13,10 12,10 L8,10 C7,10 6,9 6,8 L6,4 C6,3 7,2 8,2 Z"/>
+  <path d="M10,12 C10,13 9,14 8,14 L4,14 C3,14 2,13 2,12 L2,8 C2,7 3,6 4,6"/>
+</svg></span>
+  </span>
+  <div class="copy_to_clipboard-cover" data-copy-clipboard-target="cover"></div>
+  <span class="anchor_button_text">REQ-SETTINGS-004</span>
+</div>
+    </div></sdoc-anchor>
+
+    
+    
+
+
+<sdoc-node-content
+  node-view="simple"
+  data-level="9.4"
+  data-testid="requirement-style-simple"
+>
+  
+  
+  
+  <sdoc-node-title
+    data-level="9.4"
+  >
+    <sdoc-autogen>9.4.&nbsp;Work offline</sdoc-autogen>
+  </sdoc-node-title>
+
+
+  
+  <sdoc-node-uid><sdoc-autogen>REQ-SETTINGS-004</sdoc-autogen></sdoc-node-uid>
+  
+    <sdoc-node-field data-field-label="statement">
+      <sdoc-autogen><div class="document">
+<p>The app shall let the user record workouts and meals without a network connection. The app shall queue the AI estimates until a connection is available.</p>
+</div>
+</sdoc-autogen>
+    </sdoc-node-field>
+</sdoc-node-content>
+
+
+    </sdoc-node></div>
+            <div class="content_item" data-role="children">
+</div>
+          </section>
+          <section class="content_section">
+            <div class="content_item" data-role="parents">
+</div>
+            <div class="content_item" data-role="current">
+
+
+
+  <sdoc-node
+    node-style="card"
+    node-role="requirement"
+      node-type="REQUIREMENT"
+    data-testid="node-requirement"
+  >
+
+    
+    <sdoc-anchor
+  id="REQ-SETTINGS-005"
+  data-anchor="REQ-SETTINGS-005"
+  node-role="requirement"
+  data-uid="REQ-SETTINGS-005"
+  
+  
+>
+  
+  <div class="anchor_block" data-testid="anchor_hover_button">
+    
+      
+<div
+  class="anchor_button"
+  title="Click to copy"
+  data-testid="section-anchor-button"
+  data-copy-clipboard-target="button"
+  data-anchor-id="REQ-SETTINGS-005"
+>
+  <span class="anchor_base_icon" data-copy-clipboard-target="copyIcon">
+    <span class="svg_icon_not_hover_visible"><svg
+  class="svg_icon"
+  viewBox="0 0 16 16"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.5"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <circle cx="8" cy="3" r="1"></circle>
+  <line x1="8" y1="4" x2="8" y2="14.5"></line>
+  <path d="M5.5,6 C5.5,6 7,6 10.5,6 C10.5,6 5.5,6 5.5,6 Z"/>
+  <path d="M2,11 C3,10 3.5,9.5 3.5,9.5 C3.5,12 5,13 8,13 C11,13 12.5,12 12.5,9.5 C12.5,9.5 13,10 14,11"/>
+</svg></span>
+    <span class="svg_icon_hover_visible"><svg
+  class="svg_icon"
+  viewBox="0 0 16 16"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.5"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M8,2 L12,2 C13,2 14,3 14,4 L14,8 C14,9 13,10 12,10 L8,10 C7,10 6,9 6,8 L6,4 C6,3 7,2 8,2 Z"/>
+  <path d="M10,12 C10,13 9,14 8,14 L4,14 C3,14 2,13 2,12 L2,8 C2,7 3,6 4,6"/>
+</svg></span>
+  </span>
+  <div class="copy_to_clipboard-cover" data-copy-clipboard-target="cover"></div>
+  <span class="anchor_button_text">REQ-SETTINGS-005</span>
+</div>
+    </div></sdoc-anchor>
+
+    
+    
+
+
+<sdoc-node-content
+  node-view="simple"
+  data-level="9.5"
+  data-testid="requirement-style-simple"
+>
+  
+  
+  
+  <sdoc-node-title
+    data-level="9.5"
+  >
+    <sdoc-autogen>9.5.&nbsp;Export records</sdoc-autogen>
+  </sdoc-node-title>
+
+
+  
+  <sdoc-node-uid><sdoc-autogen>REQ-SETTINGS-005</sdoc-autogen></sdoc-node-uid>
+  
+    <sdoc-node-field data-field-label="statement">
+      <sdoc-autogen><div class="document">
+<p>The app shall export the records as CSV files.</p>
+</div>
+</sdoc-autogen>
+    </sdoc-node-field>
+</sdoc-node-content>
+
+
+    </sdoc-node></div>
+            <div class="content_item" data-role="children">
+</div>
+          </section></div> 
+  </div> 
+
+    </main>
+
+    <footer class="layout_footer">
+      <div class="footer">
+        Built with
+        <a
+          class="strictdoc__link"
+          href="https://github.com/strictdoc-project/strictdoc"
+          target="_blank"
+        ><svg
+  height="16px"
+  width="16px"
+  viewBox="0 0 100 100"
+  xmlns="http://www.w3.org/2000/svg">
+  <style>
+    .line {
+      fill: none;
+      stroke-width: 6;
+      stroke: currentColor;
+    }
+    .node {
+      fill: currentColor;
+      stroke: none;
+    }
+  </style>
+
+  <path
+    class="line"
+    d="M 76,35 50,20 24,35 76,65 50,80 24,65"/>
+
+  <circle id="sdoc_n_7" class="node" cx="24" cy="65" r="9.0"/>
+  <circle id="sdoc_n_6" class="node" cx="50" cy="80" r="9.0"/>
+  <circle id="sdoc_n_5" class="node" cx="76" cy="65" r="9.0"/>
+  <circle id="sdoc_n_4" class="node" cx="50" cy="50" r="9.0"/>
+  <circle id="sdoc_n_3" class="node" cx="24" cy="35" r="9.0"/>
+  <circle id="sdoc_n_2" class="node" cx="50" cy="20" r="9.0"/>
+  <circle id="sdoc_n_1" class="node" cx="76" cy="35" r="9.0"/>
+</svg>StrictDoc</a>
+        <a
+          class="strictdoc__version"
+          href="https://github.com/strictdoc-project/strictdoc/releases/tag/0.33.1"
+          target="_blank"
+        >
+          <svg height="16" viewBox="0 0 16 16" version="1.1" width="16" >
+            <path fill-rule="evenodd" d="M2.5 7.775V2.75a.25.25 0 01.25-.25h5.025a.25.25 0 01.177.073l6.25 6.25a.25.25 0 010 .354l-5.025 5.025a.25.25 0 01-.354 0l-6.25-6.25a.25.25 0 01-.073-.177zm-1.5 0V2.75C1 1.784 1.784 1 2.75 1h5.025c.464 0 .91.184 1.238.513l6.25 6.25a1.75 1.75 0 010 2.474l-5.026 5.026a1.75 1.75 0 01-2.474 0l-6.25-6.25A1.75 1.75 0 011 7.775zM6 5a1 1 0 100 2 1 1 0 000-2z"/>
+          </svg>
+          0.33.1
+        </a>
+      </div>
+    </footer>
+
+    <aside class="layout_aside">
+      
+    </aside>
+
+  </div>
+  
+  <div id="modal"></div>
+  <div id="confirm"></div>
+  
+
+</body>
+</html>
