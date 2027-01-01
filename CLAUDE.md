@@ -39,6 +39,7 @@ StrictDoc manages the requirements and their verification in `docs/requirements/
 - Add a `REQ-*` item for each new behavior, and a `TEST-*` item that names its parent requirement.
 - Link each test file to its `TEST-*` items with a `@relation` marker.
 - Run `strictdoc export .` to check the links. CI fails on a link to an unknown ID.
+- CI publishes the HTML of each pull request to GitHub Pages under `pr-<number>/`, and links it in a comment. It removes the preview when the pull request closes.
 
 ## Coverage
 
